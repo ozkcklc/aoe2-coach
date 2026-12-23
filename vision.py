@@ -182,7 +182,8 @@ class IconLibrary:
         windows = np.lib.stride_tricks.sliding_window_view(padded[:, :, 2], (height, width))
         patches, std = self._normalize(windows.reshape(-1, height, width))
         patches[std < 2] = 0
-        scores = np.einsum("nsp,osp->nos", self.strips, patches)  # icon, position, strip
+        # Same as einsum("nsp,osp->nos"), but matrix products are much faster. Result: icon, position, strip
+        scores = np.matmul(self.strips.transpose(1, 0, 2), patches.transpose(1, 2, 0)).transpose(1, 2, 0)
         scores = np.where(self.useful[:, None], scores, np.nan)
         lowest = np.nanmin(scores, axis=2)  # the edge of the bar is ignored
         count = self.useful.sum(axis=1)

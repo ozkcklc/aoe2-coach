@@ -42,7 +42,8 @@ OWN = {
         "Liao Dao", "Guecha Warrior", "Hearth Troop", "Jomsviking", "Kamayuk", "Chakram Thrower",
         "Fire Lancer"],
 }
-PLAYER_RED = {"a": 0, "b": 220}  # blue and green have no red; red, yellow and orange have a lot
+# Only the red channel is compared: blue and green have none, cyan a little, yellow some, red and orange a lot
+PLAYER_RED = {"a": 0, "b": 220, "c": 70, "d": 140}
 
 
 def nodes(tree):

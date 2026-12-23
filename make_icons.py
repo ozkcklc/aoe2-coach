@@ -39,6 +39,7 @@ ICONS = {
     "stone_mining": "087_stone_mining", "stone_shaft": "088_stone_shaft_mining",
 }
 VILLAGER_ICON = "016_50730"  # the woman; the man is bare-chested and has no player colour
+TECH_RED = {2: 70, 3: 140, 4: 220}  # name_N.png -> red in the player colour, for upgrades that show it
 VILLAGER_MAN = "015_50730"
 VILLAGER_RED = {2: 0, 3: 70, 4: 140, 5: 200, 6: 255}  # villager_N.png -> red in the player colour
 
@@ -63,9 +64,9 @@ def render(path):
     return image[y:y + height, x:x + width]
 
 
-def render_player(name, red):
+def render_player(name, red, folder="units"):
     """A unit icon with the player colour applied. Only the red channel is compared, so the rest does not matter."""
-    path = game_folder() / f"widgetui/textures/ingame/units/{name}.DDS"
+    path = game_folder() / f"widgetui/textures/ingame/{folder}/{name}.DDS"
     rgba = np.array(Image.open(path).convert("RGBA")).astype(np.float32)
     mask = rgba[:, :, 3:] / 255  # 0 = the player colour goes here
     image = rgba[:, :, 2::-1] * mask + np.float32([0, 0, red]) * (1 - mask)
@@ -85,6 +86,11 @@ def make_anchor():
     print("anchor.png")
 
 
+def make_tech_colors(name, file):
+    for number, red in TECH_RED.items():
+        cv2.imencode(".png", render_player(file, red, "tech"))[1].tofile(TEMPLATE_DIR / f"{name}_{number}.png")
+
+
 def make_villagers():
     man = render_player(VILLAGER_MAN, 0)
     cv2.imencode(".png", man)[1].tofile(TEMPLATE_DIR / "villager.png")
@@ -100,6 +106,9 @@ def main():
     for name, file in ICONS.items():
         cv2.imencode(".png", render(folder / f"{file}.DDS"))[1].tofile(TEMPLATE_DIR / f"{name}.png")
         print(f"{name}.png")
+        alpha = np.array(Image.open(folder / f"{file}.DDS").convert("RGBA"))[:, :, 3]
+        if (alpha < 128).mean() > 0.01:  # shows the player colour
+            make_tech_colors(name, file)
     make_villagers()
     make_anchor()
 

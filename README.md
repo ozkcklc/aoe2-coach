@@ -169,7 +169,6 @@ You can mark the fields by hand with `calibrate.py rois test.png`.
 - It cannot see a house that is already under construction.
 - It cannot tell allies from enemies in team games.
 - It does not see attacks coming. The warning to protect your villagers comes after you have lost some.
-- Military icons are not always recognised in every player colour, which can make the upgrade advice less precise.
 
 ## Roadmap
 
@@ -179,7 +178,6 @@ Not done yet, most important first:
 - [ ] Ultrawide screens, which have not been tested
 - [ ] **Easier installation** without having to set up Python
 - [ ] **More game languages.** Age, civ and unit names can only be read in English today
-- [ ] Recognise military icons in every player colour
 - [ ] Notice when a Town Center is lost
 - [ ] Have native speakers check the Spanish, Chinese, German and Turkish texts
 - [ ] More spoken languages, starting with French and Portuguese

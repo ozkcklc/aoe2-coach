@@ -68,16 +68,16 @@ def align(source, region):
         return find_anchor(source.grab(region))[2]
 
     base = source.scale
-    best = score(base)
+    best, keep = score(base), 0.004  # the screen height is the better guess unless another scale clearly fits better
     if best < 0.9:  # another UI scale in the game
         found = max((base * n / 100 for n in range(50, 151, 3)), key=score)
         if score(found) < 0.75:
             source.scale = base
             return None
-        base, best = found, score(found)
+        base, best, keep = found, score(found), 0  # only a rough guess
     if best < 0.99:
         found = max((base * n / 200 for n in range(194, 207)), key=score)
-        if score(found) > best + 0.004:  # otherwise the screen height is the better guess
+        if score(found) > best + keep:
             base = found
     source.scale = base
     left, top, best = find_anchor(source.grab(region))

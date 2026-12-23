@@ -246,6 +246,19 @@ def test_female_villager_in_every_player_color():
         assert name == "villager" and score > 0.93, color
 
 
+@pytest.mark.parametrize("file, name", [
+    ("man_at_arms_colored", "man_at_arms"), ("long_swordsman_colored", "long_swordsman"),
+    ("unit_militia_waiting", "unit:infantry"), ("unit_man_at_arms_cyan", "unit:infantry"),
+    ("unit_long_swordsman_cyan", "unit:infantry"), ("unit_teutonic_knight_cyan", "unit:infantry"),
+    ("unit_teutonic_knight_yellow", "unit:infantry")])
+def test_military_in_other_player_colors(file, name):
+    """Icons that were unknown in two real matches as cyan and yellow."""
+    vision = Vision(Source(np.zeros((10, 10, 3), np.uint8)), {}, 0.85)
+    seen = ImageSource(ROOT / f"tests/data/seen/{file}.png").image
+    found, score = vision.known.best(cv2.copyMakeBorder(seen, 2, 2, 2, 2, cv2.BORDER_REPLICATE))
+    assert found == name and score > 0.87
+
+
 def test_icons_are_not_mixed_up():
     """The right icon must win clearly, also when two look alike."""
     images = [(n, i) for n, group in load_templates().items() for i in group]

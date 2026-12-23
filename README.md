@@ -1,0 +1,211 @@
+# AoE2 Coach
+
+A voice coach for **Age of Empires II: Definitive Edition**. It runs next to the game, reads the numbers and icons on your screen, and tells you out loud what to do next: *"Build a house"*, *"Villager"*, *"Idle villager"*, *"Go to Castle Age"*.
+
+**It is a training aid for beginners and for players who want to improve their game.** The goal is to build good habits, such as constant villager production, not getting housed and spending your resources, until you no longer need it.
+
+- It only reads the screen and plays sounds. It **never** sends key presses or mouse clicks to the game, and it does not read or change the game's memory or files.
+- It uses fixed rules, not an AI model. Screen reading (OCR) runs locally on your PC.
+
+![The start window](docs/start-window.png)
+
+## Fair play
+
+Use the coach against the AI, in practice games, or with opponents who know about it and agree.
+
+It gives advice during the match, including which units to make against an enemy unit you have selected. Your opponent does not have that help. I am not aware of an official ruling on tools like this one, so **do not use it in ranked games or tournaments** unless you have checked that the current rules allow it. You use it at your own risk.
+
+## What it does
+
+| Area | Examples |
+| --- | --- |
+| **Economy** | Town Center idle, idle villagers, houses, farms, boar and Loom, how to split villagers between food, wood and gold |
+| **Ageing up** | When you can afford the next age, which buildings you still need, and a spoken plan for the next age |
+| **Upgrades** | The next economy and military upgrade you can afford, skipping those your civ does not have |
+| **Military** | When to add military buildings, when your army is too small, and when to attack or protect your villagers |
+| **Counters** | Click an enemy unit to hear what to make against it, limited to units your civ has in your current age |
+| **Resources** | Spend, sell or buy when resources pile up or run low |
+| **Match report** | One line per match in `reports/matches.csv`: age-up times, Town Center idle time, housed time and average unspent wood |
+
+The advice depends on your **map**, **civilization** and **strategy** (aggressive, balanced or defensive). The spoken languages are English, Danish, Spanish, Chinese, German and Turkish.
+
+The build orders and villager splits are rules of thumb, not professional build orders. You can change them in `config.json`.
+
+## Requirements
+
+- Windows 10 or 11
+- Age of Empires II: Definitive Edition **installed through Steam**
+- The game running at **3840x2160 (4K)** on the main monitor. The positions and icon sizes are only measured at this resolution
+- The game language set to **English**, because the age, civ and unit names are read as text
+- Python 3.12 and ffmpeg (step 1 below shows how to install them)
+- An internet connection for the installation and for creating the sounds
+
+## Installation guide
+
+No programming experience is needed. You only do this once.
+
+### Step 1: Install Python and ffmpeg
+
+Open the Start menu, type `cmd` and press Enter. Paste these two lines, one at a time:
+
+```bat
+winget install -e --id Python.Python.3.12
+winget install -e --id Gyan.FFmpeg
+```
+
+**Close the window and open a new one**, so Windows can find the new programs. Then check that both work:
+
+```bat
+py -3.12 --version
+ffmpeg -version
+```
+
+Each command should print a version number. If `winget` does not exist on your PC, install [Python 3.12](https://www.python.org/downloads/) and [ffmpeg](https://ffmpeg.org/download.html) by hand, and add ffmpeg to your `PATH`.
+
+### Step 2: Download the coach
+
+1. Click the green **Code** button at the top of this page and choose **Download ZIP**.
+2. Right-click the ZIP file, choose **Extract All**, and put the folder somewhere permanent, for example in `Documents`.
+
+If you use Git, run `git clone https://github.com/ozkcklc/aoe2-coach.git` instead.
+
+### Step 3: Install the Python packages
+
+Open the extracted folder, the one that contains `main.py`. Click the address bar at the top of the window, type `cmd` and press Enter. A terminal opens in that folder. Run:
+
+```bat
+py -3.12 -m venv venv
+venv\Scripts\pip install -r requirements.txt
+```
+
+### Step 4: Create the icons and sounds
+
+Images from the game and the speech files are not included, so your PC creates them. In the same terminal, run:
+
+```bat
+venv\Scripts\python make_icons.py
+venv\Scripts\python make_units.py
+venv\Scripts\python generate_sounds.py
+```
+
+- The first two read the icons from your own copy of the game.
+- The last one creates about 1,300 speech files (roughly 140 MB) with Microsoft Edge's online text-to-speech service, so it takes a while. If it reports that some are missing, run it again. It continues where it stopped.
+
+### Step 5: Set up the game
+
+In the options of Age of Empires II: Definitive Edition, check that:
+
+- the resolution is **3840x2160**
+- the language is **English**
+- the game is shown on your main monitor
+
+### Step 6: Test it
+
+1. Double-click `Start coach.bat`. The start window opens.
+2. Press **Start coach** and start a game against the AI.
+3. When the black window says `The coach is running`, it can see the game. You should soon hear the first message.
+
+If something does not work, see [Troubleshooting](#troubleshooting).
+
+### Updating
+
+Download the new version and extract it over the old folder. Then repeat steps 3 and 4. Sounds that already exist are skipped. Your changes in `config.json` are overwritten, so keep a copy if you have made any.
+
+## Usage
+
+1. Double-click `Start coach.bat`.
+2. Choose map, civ, strategy, game speed and language, then press **Start coach**.
+   - *Detect* finds your civ by itself the first time you select something of your own.
+   - Game speed must match the lobby: 1.7 for Normal, 1.5 for Casual.
+3. Switch to the game. The coach starts when it can see the top bar.
+
+It stops by itself and saves the report when the match is over or the game is closed.
+
+| Key | Action |
+| --- | --- |
+| F6 | Next profile |
+| F7 | Farm alarm on/off |
+| F8 | Choose map, civ and strategy again |
+| F9 | Pause and resume |
+| F12 | Hear the plan for the next age, or stop it |
+
+Click **What do the sounds mean?** in the start window to hear and read about the messages.
+
+## Settings
+
+Everything can be adjusted in `config.json`. Some useful places:
+
+| Setting | Meaning |
+| --- | --- |
+| `settings.cooldowns` | Minimum number of seconds between repeats of each message |
+| `settings.house_margin` | Free population space at which you are told to build a house, per age |
+| `settings.max_villagers` | Target number of villagers |
+| `settings.monitor` | Which monitor to read |
+| `profiles` | Population targets and villager splits per type of map |
+| `strategies` | How each strategy adjusts the profile |
+
+## Troubleshooting
+
+**It keeps waiting for the top bar.** Check that the game runs at 3840x2160, is visible on the right monitor, and that you have run `make_icons.py`.
+
+**Values are read incorrectly.** Take a screenshot and see what the coach reads:
+
+```bat
+venv\Scripts\python calibrate.py shot test.png
+venv\Scripts\python main.py --image test.png
+```
+
+You can mark the fields by hand with `calibrate.py rois test.png`. The icon sizes still expect 4K.
+
+**"Cannot find AoE2DE in Steam".** The icons can only be created from the Steam version of the game.
+
+**`ffmpeg` or `py` is not recognised.** Close the terminal, open a new one and try again. If that does not help, repeat step 1.
+
+**There is no sound.** Run `venv\Scripts\python check_sounds.py` to see what is missing, then `venv\Scripts\python generate_sounds.py`.
+
+## Known limitations
+
+- If you lose a Town Center, the coach still thinks you have it and keeps asking for villagers.
+- It cannot see a house that is already under construction.
+- It cannot tell allies from enemies in team games.
+- It does not see attacks coming. The warning to protect your villagers comes after you have lost some.
+- Military icons are not always recognised in every player colour, which can make the upgrade advice less precise.
+
+## Privacy
+
+Matches are logged in `logs/` and `reports/` on your own PC, and nothing is uploaded. Only `generate_sounds.py` uses the internet, to turn the coach's fixed phrases into speech.
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| `main.py` | Main loop, hotkeys and logging |
+| `logic.py` | The rules, without screen or sound |
+| `vision.py` | Screen capture, text reading and icon recognition |
+| `audio.py` | Sound queue with priorities and cooldowns |
+| `setup_window.py` | The start window |
+| `game_window.py` | Detects when the game is closed or the match is over |
+| `report.py` | The match report |
+| `calibrate.py` | Screenshots and calibration |
+| `generate_sounds.py`, `check_sounds.py` | Create and check the speech files |
+| `make_icons.py`, `make_units.py` | Create the icons from your own copy of the game |
+| `make_civs.py`, `make_maps.py`, `make_counters.py` | Update `civs.json`, `maps.json` and `counters.json` after a game patch |
+| `config.json`, `languages.json` | Settings and translations |
+
+## Development
+
+```bat
+venv\Scripts\python -m pytest
+```
+
+Tests that need screenshots from the game are skipped, because those are not in the repository.
+
+Bug reports and pull requests are welcome. Support for more resolutions, and corrections from native speakers of the translated languages, would help the most.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+
+The license covers this project's own code and text only. It does not cover Age of Empires II, its images or its names. No image or sound files from the game are included. The icons you create are for your own use, so please do not redistribute them.
+
+Age of Empires II: Definitive Edition © Microsoft Corporation. This is an unofficial fan project. It is not endorsed by or affiliated with Microsoft.

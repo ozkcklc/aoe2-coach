@@ -1,0 +1,1884 @@
+{
+  "settings": {
+    "monitor": 1,
+    "auto_align": true,
+    "tick_rate_sec": 0.5,
+    "age_check_sec": 5.0,
+    "tc_idle_debounce_sec": 2.0,
+    "idle_vill_debounce_sec": 4.0,
+    "template_threshold": 0.85,
+    "pop_cap": 200,
+    "max_villagers": 110,
+    "villager_slack": 2,
+    "game_speed": 1.7,
+    "house_margin": {
+      "dark": 2,
+      "feudal": 4,
+      "castle": 8,
+      "imperial": 15
+    },
+    "voice": "da-DK-JeppeNeural",
+    "start_profile": "arabia_scouts",
+    "cooldowns": {
+      "house": 10,
+      "villager": 5,
+      "click_up": 15,
+      "idle": 8,
+      "farm": 30,
+      "click_castle": 15,
+      "click_imperial": 15,
+      "vills_food": 45,
+      "vills_wood": 45,
+      "vills_gold": 45,
+      "army": 25,
+      "spend_food": 45,
+      "spend_wood": 45,
+      "spend_gold": 45,
+      "trade": 90,
+      "sell_food": 45,
+      "sell_wood": 45,
+      "buy_food": 45,
+      "vills_stone": 60,
+      "stone_done": 60,
+      "imperial_buildings": 60,
+      "attack": 120,
+      "harass": 120,
+      "protect": 20,
+      "counter_skirmishers": 60,
+      "counter_archers": 60,
+      "counter_knights": 60,
+      "counter_scouts": 60,
+      "counter_pikemen": 60,
+      "counter_camels": 60,
+      "counter_swordsmen": 60,
+      "counter_eagles": 60,
+      "counter_mangonels": 60,
+      "counter_scorpions": 60,
+      "counter_monks": 60,
+      "counter_light_cavalry": 60,
+      "pasture": 30,
+      "counter_champi": 60,
+      "gold_to_wood": 60,
+      "feudal_buildings": 45,
+      "castle_buildings": 45
+    },
+    "civ": "standard",
+    "balance": {
+      "enabled": true,
+      "missing": 3,
+      "min_workers": 10,
+      "debounce_sec": 15
+    },
+    "army": {
+      "grace_sec": 45,
+      "debounce_sec": 20
+    },
+    "trade": {
+      "gold_below": 300,
+      "others_above": 1000,
+      "debounce_sec": 30
+    },
+    "spend": {
+      "debounce_sec": 20,
+      "castle": {
+        "wood": 900
+      },
+      "imperial": {
+        "food": 1500,
+        "wood": 1200,
+        "gold": 1500
+      }
+    },
+    "upgrades": {
+      "repeat_sec": 60,
+      "max_calls": 2,
+      "keep_food": 50,
+      "gap_sec": 8
+    },
+    "castle": {
+      "stone": 650,
+      "villagers": 8,
+      "min_villagers": 30,
+      "debounce_sec": 15,
+      "ready_calls": 3,
+      "ready_repeat_sec": 60
+    },
+    "market": {
+      "gold_low": 500,
+      "food_low": 300
+    },
+    "imperial_buildings": {
+      "wood": 375,
+      "stuck_sec": 25
+    },
+    "military": {
+      "buildings": {
+        "castle": 3,
+        "imperial": 8
+      },
+      "building_wood": 175,
+      "attack_pop": 195,
+      "attack_hold_sec": 15,
+      "repeat_sec": 60,
+      "max_calls": 3
+    },
+    "protect": {
+      "lost": 3,
+      "within_sec": 30,
+      "misread": 15
+    },
+    "expect_counter": {
+      "army": 12,
+      "after_sec": 90
+    },
+    "blacksmith": {
+      "army": {
+        "feudal": 4,
+        "castle": 6
+      },
+      "wood": 150,
+      "build_sec": 45
+    },
+    "army_types": {
+      "half_life_sec": 180,
+      "min_sec": 6,
+      "min_share": 0.25,
+      "most": 2
+    },
+    "boar": {
+      "first_pop": 10,
+      "food_vills": 5,
+      "loom_pop": 13,
+      "second_pop": 14,
+      "between_sec": 60,
+      "last_pop": 20
+    },
+    "gold_to_wood": {
+      "gold": 1000,
+      "wood": 200,
+      "wood_ok": 300,
+      "gold_vills": 10,
+      "debounce_sec": 15
+    },
+    "age_up": {
+      "seconds": {
+        "feudal": 130,
+        "castle": 160,
+        "imperial": 190
+      },
+      "start_sec": 3,
+      "plan_at": 0.8
+    },
+    "match_end": {
+      "after_sec": 45,
+      "min_match_sec": 60
+    },
+    "age_buildings": {
+      "prices": {
+        "dark": {
+          "camp": 100,
+          "barracks": 175
+        },
+        "feudal": {
+          "smithy": 150,
+          "feudal": 175
+        }
+      },
+      "dark_pop": 15,
+      "food_share": 0.6,
+      "stuck_sec": 20,
+      "after_plan_sec": 45
+    }
+  },
+  "reminders": [
+    {
+      "age": "castle",
+      "after_sec": 20,
+      "sound": "extra_tc",
+      "text": "Byg ekstra TC"
+    }
+  ],
+  "rois": {
+    "wood_box": {
+      "top": 32,
+      "left": 102,
+      "width": 100,
+      "height": 38
+    },
+    "food_vills_box": {
+      "top": 64,
+      "left": 258,
+      "width": 40,
+      "height": 27
+    },
+    "pop_box": {
+      "top": 32,
+      "left": 904,
+      "width": 130,
+      "height": 38
+    },
+    "idle_vill_box": {
+      "top": 50,
+      "left": 1078,
+      "width": 32,
+      "height": 28
+    },
+    "queue_box": {
+      "top": 106,
+      "left": 0,
+      "width": 1600,
+      "height": 78
+    },
+    "food_box": {
+      "top": 32,
+      "left": 302,
+      "width": 100,
+      "height": 38
+    },
+    "gold_box": {
+      "top": 32,
+      "left": 502,
+      "width": 100,
+      "height": 38
+    },
+    "stone_box": {
+      "top": 32,
+      "left": 702,
+      "width": 100,
+      "height": 38
+    },
+    "wood_vills_box": {
+      "top": 64,
+      "left": 58,
+      "width": 40,
+      "height": 27
+    },
+    "gold_vills_box": {
+      "top": 64,
+      "left": 458,
+      "width": 40,
+      "height": 27
+    },
+    "stone_vills_box": {
+      "top": 64,
+      "left": 658,
+      "width": 40,
+      "height": 27
+    },
+    "villagers_box": {
+      "top": 64,
+      "left": 844,
+      "width": 54,
+      "height": 27
+    },
+    "civ_box": {
+      "top": 1831,
+      "left": 1276,
+      "width": 446,
+      "height": 42
+    },
+    "unit_box": {
+      "top": 1831,
+      "left": 576,
+      "width": 480,
+      "height": 42
+    },
+    "age_box": {
+      "top": 28,
+      "left": 1270,
+      "width": 340,
+      "height": 44
+    },
+    "age_bar": {
+      "top": 32,
+      "left": 1252,
+      "width": 5,
+      "height": 24
+    }
+  },
+  "profiles": {
+    "arabia_scouts": {
+      "label": "Arabia Scouts",
+      "feudal_target_pop": 19,
+      "feudal_food_vills": 15,
+      "castle_food_vills": 24,
+      "farm_wood_min": 120,
+      "reminders": [],
+      "villagers": {
+        "dark": {
+          "food": 14,
+          "wood": 5,
+          "gold": 0
+        },
+        "to_feudal": {
+          "food": 10,
+          "wood": 9,
+          "gold": 0
+        },
+        "feudal": {
+          "food": 15,
+          "wood": 10,
+          "gold": 3
+        },
+        "to_castle": {
+          "food": 15,
+          "wood": 14,
+          "gold": 4
+        },
+        "castle": {
+          "food": 24,
+          "wood": 14,
+          "gold": 12
+        },
+        "imperial": {
+          "food": 45,
+          "wood": 25,
+          "gold": 30
+        }
+      },
+      "army": {
+        "from": "feudal",
+        "feudal": 8,
+        "castle": 20
+      },
+      "style": "cavalry",
+      "imperial_food_vills": 45,
+      "boars": true
+    },
+    "arabia_archers": {
+      "label": "Arabia Archers",
+      "feudal_target_pop": 20,
+      "feudal_food_vills": 12,
+      "castle_food_vills": 20,
+      "farm_wood_min": 175,
+      "reminders": [],
+      "villagers": {
+        "dark": {
+          "food": 12,
+          "wood": 6,
+          "gold": 0
+        },
+        "to_feudal": {
+          "food": 9,
+          "wood": 9,
+          "gold": 2
+        },
+        "feudal": {
+          "food": 12,
+          "wood": 9,
+          "gold": 7
+        },
+        "to_castle": {
+          "food": 12,
+          "wood": 13,
+          "gold": 7
+        },
+        "castle": {
+          "food": 20,
+          "wood": 14,
+          "gold": 14
+        },
+        "imperial": {
+          "food": 45,
+          "wood": 25,
+          "gold": 30
+        }
+      },
+      "army": {
+        "from": "feudal",
+        "feudal": 10,
+        "castle": 20
+      },
+      "style": "archers",
+      "imperial_food_vills": 45,
+      "boars": true
+    },
+    "arena_fast_castle": {
+      "label": "Arena Fast Castle",
+      "feudal_target_pop": 25,
+      "feudal_food_vills": 10,
+      "castle_food_vills": 22,
+      "farm_wood_min": 120,
+      "villagers": {
+        "dark": {
+          "food": 16,
+          "wood": 7,
+          "gold": 0
+        },
+        "to_feudal": {
+          "food": 16,
+          "wood": 6,
+          "gold": 3
+        },
+        "feudal": {
+          "food": 17,
+          "wood": 6,
+          "gold": 4
+        },
+        "to_castle": {
+          "food": 12,
+          "wood": 12,
+          "gold": 5
+        },
+        "castle": {
+          "food": 22,
+          "wood": 14,
+          "gold": 12
+        },
+        "imperial": {
+          "food": 45,
+          "wood": 25,
+          "gold": 30
+        }
+      },
+      "army": {
+        "from": "castle",
+        "feudal": 0,
+        "castle": 15
+      },
+      "imperial_food_vills": 45,
+      "boars": true
+    },
+    "nomad": {
+      "label": "Nomad",
+      "feudal_target_pop": 23,
+      "feudal_food_vills": 14,
+      "castle_food_vills": 24,
+      "farm_wood_min": 120,
+      "starts_without_tc": true,
+      "villagers": {
+        "dark": {
+          "food": 14,
+          "wood": 8,
+          "gold": 0
+        },
+        "to_feudal": {
+          "food": 12,
+          "wood": 10,
+          "gold": 1
+        },
+        "feudal": {
+          "food": 15,
+          "wood": 10,
+          "gold": 4
+        },
+        "to_castle": {
+          "food": 13,
+          "wood": 14,
+          "gold": 5
+        },
+        "castle": {
+          "food": 24,
+          "wood": 14,
+          "gold": 13
+        },
+        "imperial": {
+          "food": 45,
+          "wood": 25,
+          "gold": 30
+        }
+      },
+      "army": {
+        "from": "castle",
+        "feudal": 0,
+        "castle": 20
+      },
+      "imperial_food_vills": 45
+    },
+    "african_clearing": {
+      "label": "African Clearing",
+      "feudal_target_pop": 21,
+      "feudal_food_vills": 14,
+      "castle_food_vills": 24,
+      "farm_wood_min": 120,
+      "starts_without_tc": true,
+      "villagers": {
+        "dark": {
+          "food": 14,
+          "wood": 6,
+          "gold": 0
+        },
+        "to_feudal": {
+          "food": 11,
+          "wood": 9,
+          "gold": 1
+        },
+        "feudal": {
+          "food": 15,
+          "wood": 10,
+          "gold": 4
+        },
+        "to_castle": {
+          "food": 14,
+          "wood": 14,
+          "gold": 5
+        },
+        "castle": {
+          "food": 24,
+          "wood": 14,
+          "gold": 12
+        },
+        "imperial": {
+          "food": 45,
+          "wood": 25,
+          "gold": 30
+        }
+      },
+      "army": {
+        "from": "feudal",
+        "feudal": 8,
+        "castle": 20
+      },
+      "imperial_food_vills": 45
+    },
+    "hideout": {
+      "label": "Hideout Fast Castle",
+      "feudal_target_pop": 25,
+      "feudal_food_vills": 14,
+      "castle_food_vills": 20,
+      "farm_wood_min": 120,
+      "villagers": {
+        "dark": {
+          "food": 16,
+          "wood": 7,
+          "gold": 0
+        },
+        "to_feudal": {
+          "food": 16,
+          "wood": 6,
+          "gold": 3
+        },
+        "feudal": {
+          "food": 17,
+          "wood": 6,
+          "gold": 4
+        },
+        "to_castle": {
+          "food": 12,
+          "wood": 12,
+          "gold": 5
+        },
+        "castle": {
+          "food": 20,
+          "wood": 14,
+          "gold": 15
+        },
+        "imperial": {
+          "food": 45,
+          "wood": 25,
+          "gold": 30
+        }
+      },
+      "army": {
+        "from": "castle",
+        "feudal": 0,
+        "castle": 15
+      },
+      "imperial_food_vills": 45,
+      "boars": true
+    },
+    "islands": {
+      "label": "Islands",
+      "feudal_target_pop": 24,
+      "feudal_food_vills": 12,
+      "castle_food_vills": 20,
+      "farm_wood_min": 120,
+      "villagers": {
+        "dark": {
+          "food": 14,
+          "wood": 8,
+          "gold": 0
+        },
+        "to_feudal": {
+          "food": 11,
+          "wood": 12,
+          "gold": 0
+        },
+        "feudal": {
+          "food": 12,
+          "wood": 13,
+          "gold": 4
+        },
+        "to_castle": {
+          "food": 12,
+          "wood": 14,
+          "gold": 5
+        },
+        "castle": {
+          "food": 20,
+          "wood": 18,
+          "gold": 12
+        },
+        "imperial": {
+          "food": 45,
+          "wood": 25,
+          "gold": 30
+        }
+      },
+      "army": {
+        "from": "castle",
+        "feudal": 0,
+        "castle": 15
+      },
+      "imperial_food_vills": 45,
+      "reminders": [
+        {
+          "age": "to_feudal",
+          "after_sec": 20,
+          "sound": "build_dock",
+          "text": "Byg dock"
+        }
+      ]
+    }
+  },
+  "civs": {
+    "standard": {
+      "costs": {
+        "feudal": {
+          "food": 500,
+          "gold": 0
+        },
+        "castle": {
+          "food": 800,
+          "gold": 200
+        },
+        "imperial": {
+          "food": 1000,
+          "gold": 800
+        }
+      },
+      "missing_units": [
+        "camels"
+      ],
+      "unit_ages": {
+        "pikemen": "feudal",
+        "skirmishers": "feudal",
+        "archers": "feudal",
+        "scouts": "feudal",
+        "swordsmen": "dark",
+        "knights": "castle",
+        "light_cavalry": "castle",
+        "mangonels": "castle",
+        "scorpions": "castle",
+        "monks": "castle"
+      }
+    },
+    "armenians": {
+      "label": "Armenians",
+      "style": "infantry"
+    },
+    "aztecs": {
+      "label": "Aztecs",
+      "style": "archers"
+    },
+    "bengalis": {
+      "label": "Bengalis",
+      "style": "archers"
+    },
+    "berbers": {
+      "label": "Berbers",
+      "style": "cavalry"
+    },
+    "bohemians": {
+      "label": "Bohemians",
+      "style": "archers",
+      "free": [
+        "gold_mining",
+        "gold_shaft"
+      ]
+    },
+    "britons": {
+      "label": "Britons",
+      "style": "archers",
+      "tc_wood": 138
+    },
+    "bulgarians": {
+      "label": "Bulgarians",
+      "style": "cavalry",
+      "free": [
+        "man_at_arms",
+        "long_swordsman",
+        "two_handed",
+        "champion"
+      ]
+    },
+    "burgundians": {
+      "label": "Burgundians",
+      "style": "cavalry"
+    },
+    "burmese": {
+      "label": "Burmese",
+      "style": "cavalry",
+      "free": [
+        "double_bit_axe",
+        "bow_saw",
+        "two_man_saw"
+      ]
+    },
+    "byzantines": {
+      "label": "Byzantines",
+      "costs": {
+        "feudal": {
+          "food": 500,
+          "gold": 0
+        },
+        "castle": {
+          "food": 800,
+          "gold": 200
+        },
+        "imperial": {
+          "food": 667,
+          "gold": 533
+        }
+      }
+    },
+    "celts": {
+      "label": "Celts",
+      "style": "infantry"
+    },
+    "chinese": {
+      "label": "Chinese",
+      "style": "archers"
+    },
+    "cumans": {
+      "label": "Cumans",
+      "castle_from": "imperial",
+      "style": "cavalry",
+      "feudal_tc": true
+    },
+    "danes": {
+      "label": "Danes",
+      "style": "infantry"
+    },
+    "dravidians": {
+      "label": "Dravidians",
+      "style": "archers"
+    },
+    "ethiopians": {
+      "label": "Ethiopians",
+      "style": "archers",
+      "free": [
+        "pikeman"
+      ]
+    },
+    "franks": {
+      "label": "Franks",
+      "style": "cavalry",
+      "castle_stone": {
+        "castle": 553,
+        "imperial": 488
+      },
+      "free": [
+        "horse_collar",
+        "heavy_plow",
+        "crop_rotation"
+      ]
+    },
+    "georgians": {
+      "label": "Georgians",
+      "style": "cavalry"
+    },
+    "goths": {
+      "label": "Goths",
+      "style": "infantry"
+    },
+    "gurjaras": {
+      "label": "Gurjaras",
+      "style": "cavalry"
+    },
+    "indians": {
+      "label": "Hindustanis",
+      "style": "cavalry"
+    },
+    "huns": {
+      "label": "Huns",
+      "style": "cavalry"
+    },
+    "incas": {
+      "label": "Inca",
+      "style": "archers",
+      "castle_stone": {
+        "castle": 553,
+        "imperial": 553
+      }
+    },
+    "italians": {
+      "label": "Italians",
+      "style": "archers",
+      "costs": {
+        "feudal": {
+          "food": 425,
+          "gold": 0
+        },
+        "castle": {
+          "food": 680,
+          "gold": 170
+        },
+        "imperial": {
+          "food": 850,
+          "gold": 680
+        }
+      }
+    },
+    "japanese": {
+      "label": "Japanese",
+      "style": "archers"
+    },
+    "jurchens": {
+      "label": "Jurchens",
+      "style": "cavalry"
+    },
+    "khitans": {
+      "label": "Khitans",
+      "style": "cavalry",
+      "pastures": true
+    },
+    "khmer": {
+      "label": "Khmer",
+      "style": "cavalry",
+      "free_ages": true
+    },
+    "koreans": {
+      "label": "Koreans",
+      "style": "archers",
+      "free": [
+        "padded_archer",
+        "leather_archer",
+        "ring_archer"
+      ]
+    },
+    "lithuanians": {
+      "label": "Lithuanians",
+      "style": "cavalry"
+    },
+    "magyars": {
+      "label": "Magyars",
+      "style": "cavalry",
+      "free": [
+        "forging",
+        "iron_casting",
+        "blast_furnace"
+      ]
+    },
+    "malay": {
+      "label": "Malay",
+      "style": "archers",
+      "free": [
+        "scale_mail",
+        "chain_mail",
+        "plate_mail"
+      ],
+      "age_up_speed": 1.66
+    },
+    "malians": {
+      "label": "Malians",
+      "style": "cavalry",
+      "tc_wood": 234
+    },
+    "mapuche": {
+      "label": "Mapuche",
+      "style": "archers"
+    },
+    "mayans": {
+      "label": "Maya",
+      "style": "archers"
+    },
+    "mongols": {
+      "label": "Mongols",
+      "style": "cavalry"
+    },
+    "muisca": {
+      "label": "Muisca",
+      "style": "archers",
+      "costs": {
+        "feudal": {
+          "food": 500,
+          "gold": 0
+        },
+        "castle": {
+          "food": 800,
+          "gold": 100
+        },
+        "imperial": {
+          "food": 1000,
+          "gold": 400
+        }
+      }
+    },
+    "persians": {
+      "label": "Persians",
+      "style": "cavalry"
+    },
+    "poles": {
+      "label": "Poles",
+      "style": "cavalry"
+    },
+    "portuguese": {
+      "label": "Portuguese",
+      "style": "archers"
+    },
+    "romans": {
+      "label": "Romans",
+      "style": "infantry"
+    },
+    "saracens": {
+      "label": "Saracens",
+      "style": "archers"
+    },
+    "saxons": {
+      "label": "Saxons",
+      "style": "infantry"
+    },
+    "shu": {
+      "label": "Shu",
+      "style": "archers"
+    },
+    "sicilians": {
+      "label": "Sicilians",
+      "style": "cavalry"
+    },
+    "slavs": {
+      "label": "Slavs",
+      "style": "cavalry"
+    },
+    "spanish": {
+      "label": "Spanish",
+      "style": "cavalry"
+    },
+    "tatars": {
+      "label": "Tatars",
+      "style": "cavalry",
+      "free": [
+        "thumb_ring"
+      ]
+    },
+    "teutons": {
+      "label": "Teutons",
+      "style": "cavalry",
+      "farm_wood": 36
+    },
+    "tupi": {
+      "label": "Tupi",
+      "style": "archers"
+    },
+    "turks": {
+      "label": "Turks",
+      "style": "cavalry",
+      "free": [
+        "chemistry",
+        "light_cavalry",
+        "hussar"
+      ]
+    },
+    "varangians": {
+      "label": "Varangians",
+      "style": "cavalry"
+    },
+    "vietnamese": {
+      "label": "Vietnamese",
+      "style": "archers"
+    },
+    "vikings": {
+      "label": "Vikings",
+      "style": "archers",
+      "free": [
+        "wheelbarrow",
+        "hand_cart"
+      ]
+    },
+    "wei": {
+      "label": "Wei",
+      "style": "cavalry"
+    },
+    "wu": {
+      "label": "Wu",
+      "style": "archers"
+    }
+  },
+  "styles": {
+    "archers": {
+      "profile": "arabia_archers",
+      "building": "build_range",
+      "feudal": {
+        "food": 0,
+        "wood": 25,
+        "gold": 45
+      },
+      "castle": {
+        "food": 0,
+        "wood": 25,
+        "gold": 45
+      },
+      "imperial": {
+        "food": 0,
+        "wood": 25,
+        "gold": 45
+      },
+      "mix": "knights",
+      "type": "archers",
+      "made": [
+        "archers",
+        "skirmishers",
+        "cav_archers"
+      ]
+    },
+    "cavalry": {
+      "profile": "arabia_scouts",
+      "building": "build_stable",
+      "feudal": {
+        "food": 80,
+        "wood": 0,
+        "gold": 0
+      },
+      "castle": {
+        "food": 60,
+        "wood": 0,
+        "gold": 75
+      },
+      "imperial": {
+        "food": 60,
+        "wood": 0,
+        "gold": 75
+      },
+      "mix": "skirmishers",
+      "type": "knights",
+      "made": [
+        "knights",
+        "scouts",
+        "camels"
+      ]
+    },
+    "infantry": {
+      "profile": "arabia_scouts",
+      "building": "build_barracks_more",
+      "feudal": {
+        "food": 50,
+        "wood": 0,
+        "gold": 20
+      },
+      "castle": {
+        "food": 50,
+        "wood": 0,
+        "gold": 20
+      },
+      "imperial": {
+        "food": 50,
+        "wood": 0,
+        "gold": 20
+      },
+      "mix": "skirmishers",
+      "type": "infantry",
+      "made": [
+        "infantry",
+        "spearmen",
+        "eagles"
+      ]
+    }
+  },
+  "maps": {
+    "arabia": {
+      "label": "Arabia"
+    },
+    "arena": {
+      "label": "Arena",
+      "profile": "arena_fast_castle",
+      "closed": true,
+      "defer": [
+        "gold_mining"
+      ]
+    },
+    "nomad": {
+      "label": "Nomad",
+      "profile": "nomad"
+    },
+    "african_clearing": {
+      "label": "African Clearing",
+      "profile": "african_clearing"
+    },
+    "hideout": {
+      "label": "Hideout",
+      "profile": "hideout",
+      "closed": true,
+      "defer": [
+        "gold_mining"
+      ]
+    },
+    "other": {
+      "label": "Anden bane",
+      "starts_without_tc": true
+    }
+  },
+  "strategies": {
+    "aggressive": {
+      "label": "Aggressive",
+      "castle_from": "imperial",
+      "feudal_pop": -1,
+      "army_from": "feudal",
+      "army_size": 1.5,
+      "extra_tcs": 1,
+      "defer": [],
+      "harass": {
+        "feudal": 6,
+        "castle": 15
+      }
+    },
+    "medium": {
+      "label": "Balanced",
+      "feudal_pop": 0,
+      "army_size": 1.0,
+      "extra_tcs": 2
+    },
+    "defensive": {
+      "label": "Defensive",
+      "feudal_pop": 2,
+      "army_from": "castle",
+      "army_size": 0.6,
+      "extra_tcs": 2,
+      "reminders": [
+        {
+          "age": "to_feudal",
+          "after_sec": 15,
+          "sound": "wall",
+          "text": "Byg mur",
+          "open_only": true
+        },
+        {
+          "age": "feudal",
+          "after_sec": 20,
+          "sound": "close_wall",
+          "text": "Luk hullerne i muren",
+          "open_only": true
+        },
+        {
+          "age": "feudal",
+          "after_sec": 50,
+          "sound": "build_tight",
+          "text": "Byg tæt om dit town center"
+        },
+        {
+          "age": "feudal",
+          "after_sec": 90,
+          "sound": "spearmen",
+          "text": "Lav spydmænd til forsvar"
+        }
+      ]
+    }
+  },
+  "upgrades": {
+    "double_bit_axe": {
+      "text": "Double-Bit Axe",
+      "age": "feudal",
+      "food": 100,
+      "wood": 50
+    },
+    "horse_collar": {
+      "text": "Horse Collar",
+      "age": "feudal",
+      "food": 75,
+      "wood": 75
+    },
+    "wheelbarrow": {
+      "text": "Wheelbarrow",
+      "age": "feudal",
+      "food": 175,
+      "wood": 50,
+      "tc": true,
+      "villagers": 30
+    },
+    "gold_mining": {
+      "text": "Gold Mining",
+      "age": "feudal",
+      "food": 100,
+      "wood": 75,
+      "gold_vills": 4
+    },
+    "bow_saw": {
+      "text": "Bow Saw",
+      "age": "castle",
+      "food": 150,
+      "wood": 100
+    },
+    "heavy_plow": {
+      "text": "Heavy Plow",
+      "age": "castle",
+      "food": 125,
+      "wood": 125
+    },
+    "hand_cart": {
+      "text": "Hand Cart",
+      "age": "castle",
+      "food": 300,
+      "wood": 200,
+      "tc": true,
+      "villagers": 55
+    },
+    "gold_shaft": {
+      "text": "Gold Shaft Mining",
+      "age": "castle",
+      "food": 200,
+      "wood": 150,
+      "gold_vills": 6
+    },
+    "two_man_saw": {
+      "text": "Two-Man Saw",
+      "age": "imperial",
+      "food": 300,
+      "wood": 200
+    },
+    "crop_rotation": {
+      "text": "Crop Rotation",
+      "age": "imperial",
+      "food": 250,
+      "wood": 250
+    },
+    "forging": {
+      "text": "Forging",
+      "age": "feudal",
+      "food": 150,
+      "wood": 0,
+      "gold": 0
+    },
+    "iron_casting": {
+      "text": "Iron Casting",
+      "age": "castle",
+      "food": 220,
+      "wood": 0,
+      "gold": 120,
+      "after": "forging"
+    },
+    "blast_furnace": {
+      "text": "Blast Furnace",
+      "age": "imperial",
+      "food": 275,
+      "wood": 0,
+      "gold": 225,
+      "after": "iron_casting"
+    },
+    "scale_barding": {
+      "text": "Scale Barding Armor",
+      "age": "feudal",
+      "food": 150,
+      "wood": 0,
+      "gold": 0
+    },
+    "chain_barding": {
+      "text": "Chain Barding Armor",
+      "age": "castle",
+      "food": 250,
+      "wood": 0,
+      "gold": 150,
+      "after": "scale_barding"
+    },
+    "plate_barding": {
+      "text": "Plate Barding Armor",
+      "age": "imperial",
+      "food": 350,
+      "wood": 0,
+      "gold": 200,
+      "after": "chain_barding"
+    },
+    "fletching": {
+      "text": "Fletching",
+      "age": "feudal",
+      "food": 100,
+      "wood": 0,
+      "gold": 50
+    },
+    "bodkin_arrow": {
+      "text": "Bodkin Arrow",
+      "age": "castle",
+      "food": 200,
+      "wood": 0,
+      "gold": 100,
+      "after": "fletching"
+    },
+    "bracer": {
+      "text": "Bracer",
+      "age": "imperial",
+      "food": 300,
+      "wood": 0,
+      "gold": 200,
+      "after": "bodkin_arrow"
+    },
+    "padded_archer": {
+      "text": "Padded Archer Armor",
+      "age": "feudal",
+      "food": 100,
+      "wood": 0,
+      "gold": 0
+    },
+    "leather_archer": {
+      "text": "Leather Archer Armor",
+      "age": "castle",
+      "food": 150,
+      "wood": 0,
+      "gold": 150,
+      "after": "padded_archer"
+    },
+    "ring_archer": {
+      "text": "Ring Archer Armor",
+      "age": "imperial",
+      "food": 250,
+      "wood": 0,
+      "gold": 250,
+      "after": "leather_archer"
+    },
+    "ballistics": {
+      "text": "Ballistics",
+      "age": "castle",
+      "food": 0,
+      "wood": 300,
+      "gold": 175
+    },
+    "chemistry": {
+      "text": "Chemistry",
+      "age": "imperial",
+      "food": 300,
+      "wood": 0,
+      "gold": 200
+    },
+    "scale_mail": {
+      "text": "Scale Mail Armor",
+      "age": "feudal",
+      "food": 100,
+      "wood": 0,
+      "gold": 0
+    },
+    "chain_mail": {
+      "text": "Chain Mail Armor",
+      "age": "castle",
+      "food": 200,
+      "wood": 0,
+      "gold": 100,
+      "after": "scale_mail"
+    },
+    "plate_mail": {
+      "text": "Plate Mail Armor",
+      "age": "imperial",
+      "food": 300,
+      "wood": 0,
+      "gold": 150,
+      "after": "chain_mail"
+    },
+    "bloodlines": {
+      "text": "Bloodlines",
+      "age": "feudal",
+      "food": 150,
+      "wood": 0,
+      "gold": 100
+    },
+    "husbandry": {
+      "text": "Husbandry",
+      "age": "castle",
+      "food": 150,
+      "wood": 0,
+      "gold": 0
+    },
+    "thumb_ring": {
+      "text": "Thumb Ring",
+      "age": "castle",
+      "food": 300,
+      "wood": 250,
+      "gold": 0
+    },
+    "squires": {
+      "text": "Squires",
+      "age": "castle",
+      "food": 100,
+      "wood": 0,
+      "gold": 0
+    },
+    "crossbowman": {
+      "text": "Crossbowman",
+      "age": "castle",
+      "food": 125,
+      "wood": 0,
+      "gold": 75,
+      "unit": true
+    },
+    "arbalester": {
+      "text": "Arbalester",
+      "age": "imperial",
+      "food": 350,
+      "wood": 0,
+      "gold": 300,
+      "after": "crossbowman",
+      "unit": true
+    },
+    "elite_skirmisher": {
+      "text": "Elite Skirmisher",
+      "age": "castle",
+      "food": 0,
+      "wood": 230,
+      "gold": 130,
+      "unit": true
+    },
+    "heavy_cav_archer": {
+      "text": "Heavy Cavalry Archer",
+      "age": "imperial",
+      "food": 900,
+      "wood": 0,
+      "gold": 500,
+      "unit": true
+    },
+    "light_cavalry": {
+      "text": "Light Cavalry",
+      "age": "castle",
+      "food": 150,
+      "wood": 0,
+      "gold": 50,
+      "unit": true
+    },
+    "hussar": {
+      "text": "Hussar",
+      "age": "imperial",
+      "food": 500,
+      "wood": 0,
+      "gold": 600,
+      "after": "light_cavalry",
+      "unit": true
+    },
+    "cavalier": {
+      "text": "Cavalier",
+      "age": "imperial",
+      "food": 300,
+      "wood": 0,
+      "gold": 300,
+      "unit": true
+    },
+    "paladin": {
+      "text": "Paladin",
+      "age": "imperial",
+      "food": 1300,
+      "wood": 0,
+      "gold": 750,
+      "after": "cavalier",
+      "unit": true
+    },
+    "heavy_camel": {
+      "text": "Heavy Camel Rider",
+      "age": "imperial",
+      "food": 325,
+      "wood": 0,
+      "gold": 360,
+      "unit": true
+    },
+    "man_at_arms": {
+      "text": "Man-at-Arms",
+      "age": "feudal",
+      "food": 100,
+      "wood": 0,
+      "gold": 40,
+      "unit": true
+    },
+    "long_swordsman": {
+      "text": "Long Swordsman",
+      "age": "castle",
+      "food": 200,
+      "wood": 0,
+      "gold": 65,
+      "after": "man_at_arms",
+      "unit": true
+    },
+    "two_handed": {
+      "text": "Two-Handed Swordsman",
+      "age": "imperial",
+      "food": 300,
+      "wood": 0,
+      "gold": 100,
+      "after": "long_swordsman",
+      "unit": true
+    },
+    "champion": {
+      "text": "Champion",
+      "age": "imperial",
+      "food": 750,
+      "wood": 0,
+      "gold": 350,
+      "after": "two_handed",
+      "unit": true
+    },
+    "pikeman": {
+      "text": "Pikeman",
+      "age": "castle",
+      "food": 215,
+      "wood": 0,
+      "gold": 90,
+      "unit": true
+    },
+    "halberdier": {
+      "text": "Halberdier",
+      "age": "imperial",
+      "food": 300,
+      "wood": 0,
+      "gold": 600,
+      "after": "pikeman",
+      "unit": true
+    },
+    "eagle_warrior": {
+      "text": "Eagle Warrior",
+      "age": "castle",
+      "food": 200,
+      "wood": 0,
+      "gold": 200,
+      "unit": true
+    },
+    "elite_eagle": {
+      "text": "Elite Eagle Warrior",
+      "age": "imperial",
+      "food": 800,
+      "wood": 0,
+      "gold": 500,
+      "after": "eagle_warrior",
+      "unit": true
+    }
+  },
+  "upgrade_order": {
+    "archers": {
+      "feudal": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "gold_mining",
+        "horse_collar"
+      ],
+      "castle": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "bow_saw",
+        "hand_cart",
+        "gold_mining",
+        "horse_collar",
+        "gold_shaft",
+        "heavy_plow"
+      ],
+      "imperial": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "bow_saw",
+        "hand_cart",
+        "horse_collar",
+        "gold_mining",
+        "gold_shaft",
+        "two_man_saw",
+        "heavy_plow",
+        "crop_rotation"
+      ]
+    },
+    "cavalry": {
+      "feudal": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "horse_collar",
+        "gold_mining"
+      ],
+      "castle": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "bow_saw",
+        "hand_cart",
+        "horse_collar",
+        "heavy_plow",
+        "gold_mining",
+        "gold_shaft"
+      ],
+      "imperial": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "bow_saw",
+        "hand_cart",
+        "horse_collar",
+        "heavy_plow",
+        "two_man_saw",
+        "gold_mining",
+        "gold_shaft",
+        "crop_rotation"
+      ]
+    },
+    "infantry": {
+      "feudal": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "horse_collar",
+        "gold_mining"
+      ],
+      "castle": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "bow_saw",
+        "hand_cart",
+        "horse_collar",
+        "heavy_plow",
+        "gold_mining",
+        "gold_shaft"
+      ],
+      "imperial": [
+        "double_bit_axe",
+        "wheelbarrow",
+        "bow_saw",
+        "hand_cart",
+        "horse_collar",
+        "heavy_plow",
+        "two_man_saw",
+        "gold_mining",
+        "gold_shaft",
+        "crop_rotation"
+      ]
+    }
+  },
+  "war_order": {
+    "archers": {
+      "feudal": [
+        "fletching",
+        "padded_archer"
+      ],
+      "castle": [
+        "crossbowman",
+        "fletching",
+        "bodkin_arrow",
+        "ballistics",
+        "padded_archer",
+        "leather_archer",
+        "thumb_ring"
+      ],
+      "imperial": [
+        "crossbowman",
+        "arbalester",
+        "fletching",
+        "bodkin_arrow",
+        "ballistics",
+        "bracer",
+        "chemistry",
+        "padded_archer",
+        "leather_archer",
+        "ring_archer",
+        "thumb_ring"
+      ]
+    },
+    "skirmishers": {
+      "feudal": [
+        "fletching",
+        "padded_archer"
+      ],
+      "castle": [
+        "elite_skirmisher",
+        "fletching",
+        "bodkin_arrow",
+        "padded_archer",
+        "leather_archer",
+        "ballistics"
+      ],
+      "imperial": [
+        "elite_skirmisher",
+        "fletching",
+        "bodkin_arrow",
+        "bracer",
+        "ballistics",
+        "chemistry",
+        "padded_archer",
+        "leather_archer",
+        "ring_archer"
+      ]
+    },
+    "cav_archers": {
+      "feudal": [
+        "fletching",
+        "padded_archer"
+      ],
+      "castle": [
+        "fletching",
+        "bodkin_arrow",
+        "bloodlines",
+        "thumb_ring",
+        "ballistics",
+        "husbandry",
+        "padded_archer",
+        "leather_archer"
+      ],
+      "imperial": [
+        "fletching",
+        "bodkin_arrow",
+        "ballistics",
+        "bracer",
+        "chemistry",
+        "thumb_ring",
+        "bloodlines",
+        "husbandry",
+        "padded_archer",
+        "leather_archer",
+        "ring_archer",
+        "heavy_cav_archer"
+      ]
+    },
+    "scouts": {
+      "feudal": [
+        "scale_barding",
+        "bloodlines",
+        "forging"
+      ],
+      "castle": [
+        "light_cavalry",
+        "bloodlines",
+        "scale_barding",
+        "chain_barding",
+        "forging",
+        "iron_casting",
+        "husbandry"
+      ],
+      "imperial": [
+        "light_cavalry",
+        "bloodlines",
+        "scale_barding",
+        "chain_barding",
+        "forging",
+        "iron_casting",
+        "plate_barding",
+        "blast_furnace",
+        "husbandry",
+        "hussar"
+      ]
+    },
+    "knights": {
+      "feudal": [
+        "scale_barding",
+        "forging"
+      ],
+      "castle": [
+        "bloodlines",
+        "scale_barding",
+        "chain_barding",
+        "forging",
+        "iron_casting",
+        "husbandry"
+      ],
+      "imperial": [
+        "cavalier",
+        "bloodlines",
+        "scale_barding",
+        "chain_barding",
+        "forging",
+        "iron_casting",
+        "plate_barding",
+        "blast_furnace",
+        "husbandry",
+        "paladin"
+      ]
+    },
+    "camels": {
+      "feudal": [
+        "scale_barding",
+        "forging"
+      ],
+      "castle": [
+        "bloodlines",
+        "scale_barding",
+        "chain_barding",
+        "forging",
+        "iron_casting",
+        "husbandry"
+      ],
+      "imperial": [
+        "heavy_camel",
+        "bloodlines",
+        "scale_barding",
+        "chain_barding",
+        "forging",
+        "iron_casting",
+        "plate_barding",
+        "blast_furnace",
+        "husbandry"
+      ]
+    },
+    "infantry": {
+      "feudal": [
+        "man_at_arms",
+        "forging",
+        "scale_mail"
+      ],
+      "castle": [
+        "long_swordsman",
+        "squires",
+        "scale_mail",
+        "chain_mail",
+        "forging",
+        "iron_casting"
+      ],
+      "imperial": [
+        "long_swordsman",
+        "two_handed",
+        "squires",
+        "scale_mail",
+        "chain_mail",
+        "forging",
+        "iron_casting",
+        "plate_mail",
+        "blast_furnace",
+        "champion"
+      ]
+    },
+    "spearmen": {
+      "feudal": [
+        "scale_mail",
+        "forging"
+      ],
+      "castle": [
+        "pikeman",
+        "squires",
+        "scale_mail",
+        "chain_mail",
+        "forging",
+        "iron_casting"
+      ],
+      "imperial": [
+        "pikeman",
+        "halberdier",
+        "squires",
+        "scale_mail",
+        "chain_mail",
+        "forging",
+        "iron_casting",
+        "plate_mail",
+        "blast_furnace"
+      ]
+    },
+    "eagles": {
+      "feudal": [
+        "scale_mail",
+        "forging"
+      ],
+      "castle": [
+        "eagle_warrior",
+        "squires",
+        "scale_mail",
+        "chain_mail",
+        "forging",
+        "iron_casting"
+      ],
+      "imperial": [
+        "eagle_warrior",
+        "squires",
+        "scale_mail",
+        "chain_mail",
+        "forging",
+        "iron_casting",
+        "plate_mail",
+        "blast_furnace",
+        "elite_eagle"
+      ]
+    }
+  },
+  "top_maps": [
+    "megarandom",
+    "arabia",
+    "arena",
+    "lombardia",
+    "arabian_desert",
+    "nomad",
+    "black_forest",
+    "four_lakes",
+    "hideout",
+    "fortress",
+    "oasis",
+    "mediterranean",
+    "african_clearing"
+  ]
+}

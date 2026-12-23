@@ -1,0 +1,1816 @@
+{
+ "armenians": {
+  "missing": [
+   "two_man_saw",
+   "crop_rotation",
+   "plate_barding",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "dark",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {
+   "long_swordsman": "feudal",
+   "two_handed": "castle",
+   "champion": "castle",
+   "pikeman": "feudal",
+   "halberdier": "castle"
+  }
+ },
+ "aztecs": {
+  "missing": [
+   "two_man_saw",
+   "scale_barding",
+   "chain_barding",
+   "plate_barding",
+   "ring_archer",
+   "bloodlines",
+   "husbandry",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "light_cavalry",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "halberdier"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "light_cavalry",
+   "scouts",
+   "champi"
+  ],
+  "unit_ages": {
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "eagles": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "eagles"
+ },
+ "bengalis": {
+  "missing": [
+   "plate_mail",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ },
+ "berbers": {
+  "missing": [
+   "two_man_saw",
+   "arbalester",
+   "paladin",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "bohemians": {
+  "missing": [
+   "crop_rotation",
+   "plate_barding",
+   "bloodlines",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {
+   "chemistry": "castle"
+  }
+ },
+ "britons": {
+  "missing": [
+   "crop_rotation",
+   "bloodlines",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "bulgarians": {
+  "missing": [
+   "two_man_saw",
+   "ring_archer",
+   "crossbowman",
+   "arbalester",
+   "paladin",
+   "heavy_camel",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "burgundians": {
+  "missing": [
+   "ring_archer",
+   "bloodlines",
+   "thumb_ring",
+   "arbalester",
+   "heavy_cav_archer",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {
+   "double_bit_axe": "dark",
+   "horse_collar": "dark",
+   "wheelbarrow": "dark",
+   "gold_mining": "dark",
+   "bow_saw": "feudal",
+   "heavy_plow": "feudal",
+   "hand_cart": "feudal",
+   "gold_shaft": "feudal",
+   "two_man_saw": "castle",
+   "crop_rotation": "castle",
+   "cavalier": "castle"
+  }
+ },
+ "burmese": {
+  "missing": [
+   "leather_archer",
+   "ring_archer",
+   "thumb_ring",
+   "arbalester",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "byzantines": {
+  "missing": [
+   "blast_furnace",
+   "bloodlines",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "celts": {
+  "missing": [
+   "two_man_saw",
+   "crop_rotation",
+   "plate_barding",
+   "bracer",
+   "bloodlines",
+   "thumb_ring",
+   "squires",
+   "arbalester",
+   "heavy_cav_archer",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "chinese": {
+  "missing": [
+   "crop_rotation",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "mangonels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "cumans": {
+  "missing": [
+   "bracer",
+   "husbandry",
+   "arbalester",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "danes": {
+  "missing": [
+   "two_man_saw",
+   "crop_rotation",
+   "arbalester",
+   "heavy_cav_archer",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "dravidians": {
+  "missing": [
+   "gold_shaft",
+   "crop_rotation",
+   "plate_barding",
+   "bloodlines",
+   "heavy_cav_archer",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ },
+ "ethiopians": {
+  "missing": [
+   "crop_rotation",
+   "plate_barding",
+   "bloodlines",
+   "paladin",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "franks": {
+  "missing": [
+   "two_man_saw",
+   "bracer",
+   "ring_archer",
+   "bloodlines",
+   "thumb_ring",
+   "arbalester",
+   "heavy_cav_archer",
+   "hussar",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "georgians": {
+  "missing": [
+   "gold_shaft",
+   "two_man_saw",
+   "ring_archer",
+   "thumb_ring",
+   "arbalester",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "goths": {
+  "missing": [
+   "gold_shaft",
+   "plate_barding",
+   "plate_mail",
+   "thumb_ring",
+   "arbalester",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "gurjaras": {
+  "missing": [
+   "two_man_saw",
+   "blast_furnace",
+   "ring_archer",
+   "squires",
+   "arbalester",
+   "heavy_cav_archer",
+   "cavalier",
+   "paladin",
+   "champion",
+   "pikeman",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ },
+ "huns": {
+  "missing": [
+   "crop_rotation",
+   "ring_archer",
+   "plate_mail",
+   "arbalester",
+   "heavy_camel",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "incas": {
+  "missing": [
+   "two_man_saw",
+   "scale_barding",
+   "chain_barding",
+   "plate_barding",
+   "bloodlines",
+   "husbandry",
+   "heavy_cav_archer",
+   "light_cavalry",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "man_at_arms",
+   "long_swordsman",
+   "two_handed",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "light_cavalry",
+   "swordsmen",
+   "eagles",
+   "scouts"
+  ],
+  "unit_ages": {
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "champi": "dark"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "champi"
+ },
+ "indians": {
+  "missing": [
+   "crop_rotation",
+   "plate_mail",
+   "arbalester",
+   "cavalier",
+   "paladin",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ },
+ "italians": {
+  "missing": [
+   "gold_shaft",
+   "heavy_cav_archer",
+   "paladin",
+   "heavy_camel",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "japanese": {
+  "missing": [
+   "crop_rotation",
+   "plate_barding",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "jurchens": {
+  "missing": [
+   "plate_mail",
+   "thumb_ring",
+   "arbalester",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "long_swordsman",
+   "two_handed",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "mangonels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ },
+ "khitans": {
+  "missing": [
+   "horse_collar",
+   "heavy_plow",
+   "gold_shaft",
+   "crop_rotation",
+   "blast_furnace",
+   "bloodlines",
+   "arbalester",
+   "cavalier",
+   "paladin",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "mangonels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {
+   "heavy_cav_archer": "castle"
+  },
+  "fast_unit": "light_cavalry"
+ },
+ "khmer": {
+  "missing": [
+   "two_man_saw",
+   "plate_mail",
+   "thumb_ring",
+   "squires",
+   "paladin",
+   "heavy_camel",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "koreans": {
+  "missing": [
+   "crop_rotation",
+   "blast_furnace",
+   "plate_barding",
+   "bloodlines",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "mangonels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "lithuanians": {
+  "missing": [
+   "gold_shaft",
+   "blast_furnace",
+   "plate_mail",
+   "arbalester",
+   "hussar",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "magyars": {
+  "missing": [
+   "plate_mail",
+   "squires",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "malay": {
+  "missing": [
+   "two_man_saw",
+   "chain_barding",
+   "plate_barding",
+   "bloodlines",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "malians": {
+  "missing": [
+   "two_man_saw",
+   "blast_furnace",
+   "bracer",
+   "hussar",
+   "paladin",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "mapuche": {
+  "missing": [
+   "two_man_saw",
+   "scale_barding",
+   "chain_barding",
+   "plate_barding",
+   "bracer",
+   "bloodlines",
+   "husbandry",
+   "thumb_ring",
+   "squires",
+   "arbalester",
+   "heavy_cav_archer",
+   "light_cavalry",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "man_at_arms",
+   "long_swordsman",
+   "two_handed",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "light_cavalry",
+   "swordsmen",
+   "eagles",
+   "scouts"
+  ],
+  "unit_ages": {
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "champi": "dark"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "champi"
+ },
+ "mayans": {
+  "missing": [
+   "gold_shaft",
+   "scale_barding",
+   "chain_barding",
+   "plate_barding",
+   "bloodlines",
+   "husbandry",
+   "heavy_cav_archer",
+   "light_cavalry",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "champion"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "light_cavalry",
+   "scouts",
+   "champi"
+  ],
+  "unit_ages": {
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "eagles": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "eagles"
+ },
+ "mongols": {
+  "missing": [
+   "two_man_saw",
+   "crop_rotation",
+   "plate_barding",
+   "ring_archer",
+   "paladin",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "muisca": {
+  "missing": [
+   "blast_furnace",
+   "scale_barding",
+   "chain_barding",
+   "plate_barding",
+   "ring_archer",
+   "bloodlines",
+   "husbandry",
+   "heavy_cav_archer",
+   "light_cavalry",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "man_at_arms",
+   "long_swordsman",
+   "two_handed",
+   "champion",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "light_cavalry",
+   "swordsmen",
+   "eagles",
+   "scouts"
+  ],
+  "unit_ages": {
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "champi": "dark"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "champi"
+ },
+ "persians": {
+  "missing": [
+   "bracer",
+   "arbalester",
+   "paladin",
+   "two_handed",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "poles": {
+  "missing": [
+   "gold_shaft",
+   "two_man_saw",
+   "plate_barding",
+   "ring_archer",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "portuguese": {
+  "missing": [
+   "gold_shaft",
+   "squires",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "romans": {
+  "missing": [
+   "two_man_saw",
+   "bracer",
+   "plate_mail",
+   "thumb_ring",
+   "arbalester",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "two_handed",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "saracens": {
+  "missing": [
+   "crop_rotation",
+   "cavalier",
+   "paladin",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "saxons": {
+  "missing": [
+   "blast_furnace",
+   "plate_barding",
+   "heavy_cav_archer",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "shu": {
+  "missing": [
+   "crop_rotation",
+   "iron_casting",
+   "blast_furnace",
+   "bloodlines",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "scorpions",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ },
+ "sicilians": {
+  "missing": [
+   "two_man_saw",
+   "ring_archer",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "slavs": {
+  "missing": [
+   "bracer",
+   "thumb_ring",
+   "arbalester",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "spanish": {
+  "missing": [
+   "gold_shaft",
+   "crop_rotation",
+   "crossbowman",
+   "arbalester",
+   "heavy_cav_archer",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "tatars": {
+  "missing": [
+   "two_man_saw",
+   "chain_mail",
+   "plate_mail",
+   "arbalester",
+   "paladin",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "teutons": {
+  "missing": [
+   "gold_shaft",
+   "bracer",
+   "husbandry",
+   "thumb_ring",
+   "arbalester",
+   "heavy_cav_archer",
+   "light_cavalry",
+   "hussar",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "light_cavalry",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "tupi": {
+  "missing": [
+   "crop_rotation",
+   "blast_furnace",
+   "scale_barding",
+   "chain_barding",
+   "plate_barding",
+   "bloodlines",
+   "husbandry",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "light_cavalry",
+   "hussar",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "man_at_arms",
+   "long_swordsman",
+   "two_handed",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "light_cavalry",
+   "swordsmen",
+   "eagles",
+   "scouts"
+  ],
+  "unit_ages": {
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "champi": "dark"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "champi"
+ },
+ "turks": {
+  "missing": [
+   "crop_rotation",
+   "arbalester",
+   "elite_skirmisher",
+   "paladin",
+   "pikeman",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "camels": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "varangians": {
+  "missing": [
+   "gold_shaft",
+   "thumb_ring",
+   "arbalester",
+   "heavy_cav_archer",
+   "paladin",
+   "heavy_camel",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "vietnamese": {
+  "missing": [
+   "gold_shaft",
+   "blast_furnace",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "vikings": {
+  "missing": [
+   "plate_barding",
+   "bloodlines",
+   "husbandry",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "hussar",
+   "paladin",
+   "heavy_camel",
+   "halberdier",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "knights": "castle",
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {}
+ },
+ "wei": {
+  "missing": [
+   "two_man_saw",
+   "plate_barding",
+   "plate_mail",
+   "arbalester",
+   "heavy_cav_archer",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "champion",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ },
+ "wu": {
+  "missing": [
+   "crop_rotation",
+   "ring_archer",
+   "thumb_ring",
+   "heavy_cav_archer",
+   "cavalier",
+   "paladin",
+   "heavy_camel",
+   "eagle_warrior",
+   "elite_eagle"
+  ],
+  "missing_units": [
+   "knights",
+   "camels",
+   "eagles",
+   "champi"
+  ],
+  "unit_ages": {
+   "light_cavalry": "castle",
+   "pikemen": "feudal",
+   "skirmishers": "feudal",
+   "archers": "feudal",
+   "mangonels": "castle",
+   "scorpions": "castle",
+   "monks": "castle",
+   "swordsmen": "dark",
+   "scouts": "feudal"
+  },
+  "upgrade_ages": {},
+  "fast_unit": "light_cavalry"
+ }
+}

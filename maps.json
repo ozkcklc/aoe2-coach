@@ -1,0 +1,644 @@
+{
+ "acclivity": {
+  "label": "Acclivity"
+ },
+ "acropolis": {
+  "label": "Acropolis"
+ },
+ "african_clearing": {
+  "label": "African Clearing",
+  "profile": "nomad"
+ },
+ "aftermath": {
+  "label": "Aftermath"
+ },
+ "alpine_lakes": {
+  "label": "Alpine Lakes"
+ },
+ "amazon": {
+  "label": "Amazon"
+ },
+ "amazon_tunnel": {
+  "label": "Amazon Tunnel",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "antarctica": {
+  "label": "Antarctica"
+ },
+ "aquarena": {
+  "label": "Aquarena",
+  "profile": "islands",
+  "closed": true
+ },
+ "arabia": {
+  "label": "Arabia"
+ },
+ "arabian_desert": {
+  "label": "Arabian Desert"
+ },
+ "aral_sea": {
+  "label": "Aral Sea"
+ },
+ "archipelago": {
+  "label": "Archipelago",
+  "profile": "islands",
+  "closed": true
+ },
+ "arena": {
+  "label": "Arena",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "atacama": {
+  "label": "Atacama"
+ },
+ "australia": {
+  "label": "Australia"
+ },
+ "baltic": {
+  "label": "Baltic",
+  "profile": "islands",
+  "closed": true
+ },
+ "black_forest": {
+  "label": "Black Forest",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "black_sea": {
+  "label": "Black Sea"
+ },
+ "bog_islands": {
+  "label": "Bog Islands"
+ },
+ "bogland": {
+  "label": "Bogland",
+  "profile": "nomad"
+ },
+ "bohemia": {
+  "label": "Bohemia",
+  "profile": "nomad"
+ },
+ "border_dispute": {
+  "label": "Border Dispute"
+ },
+ "border_stones": {
+  "label": "Border Stones",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "britain": {
+  "label": "Britain"
+ },
+ "budapest": {
+  "label": "Budapest"
+ },
+ "byzantium": {
+  "label": "Byzantium"
+ },
+ "canals": {
+  "label": "Canals"
+ },
+ "canyons": {
+  "label": "Canyons",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "capricious": {
+  "label": "Capricious"
+ },
+ "caucasus": {
+  "label": "Caucasus"
+ },
+ "cenotes": {
+  "label": "Cenotes"
+ },
+ "central_america": {
+  "label": "Central America"
+ },
+ "chaos_pit": {
+  "label": "Chaos Pit"
+ },
+ "china": {
+  "label": "China"
+ },
+ "city_of_lakes": {
+  "label": "City of Lakes"
+ },
+ "cliffbound": {
+  "label": "Cliffbound"
+ },
+ "coastal": {
+  "label": "Coastal"
+ },
+ "coastal_forest": {
+  "label": "Coastal Forest"
+ },
+ "continental": {
+  "label": "Continental"
+ },
+ "crater": {
+  "label": "Crater"
+ },
+ "crater_lake": {
+  "label": "Crater Lake",
+  "profile": "islands",
+  "closed": true
+ },
+ "crossroads": {
+  "label": "Crossroads"
+ },
+ "crownwood": {
+  "label": "Crownwood"
+ },
+ "dingos": {
+  "label": "Dingos"
+ },
+ "dorothea_quarry": {
+  "label": "Dorothea Quarry"
+ },
+ "dunesprings": {
+  "label": "Dunesprings"
+ },
+ "earth": {
+  "label": "Earth",
+  "profile": "nomad"
+ },
+ "enclosed": {
+  "label": "Enclosed"
+ },
+ "enemy_archipelago": {
+  "label": "Enemy Archipelago",
+  "profile": "islands",
+  "closed": true
+ },
+ "enemy_islands": {
+  "label": "Enemy Islands",
+  "profile": "islands",
+  "closed": true
+ },
+ "eruption": {
+  "label": "Eruption"
+ },
+ "far_out": {
+  "label": "Far Out"
+ },
+ "forest_breach": {
+  "label": "Forest Breach",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "fortified_clearing": {
+  "label": "Fortified Clearing"
+ },
+ "fortress": {
+  "label": "Fortress",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "four_lakes": {
+  "label": "Four Lakes"
+ },
+ "france": {
+  "label": "France"
+ },
+ "frigid_lake": {
+  "label": "Frigid Lake"
+ },
+ "front_line": {
+  "label": "Front Line"
+ },
+ "ghost_lake": {
+  "label": "Ghost Lake"
+ },
+ "glacis": {
+  "label": "Glacis"
+ },
+ "glade": {
+  "label": "Glade"
+ },
+ "gold_rush": {
+  "label": "Gold Rush"
+ },
+ "golden_pit": {
+  "label": "Golden Pit"
+ },
+ "golden_stream": {
+  "label": "Golden Stream"
+ },
+ "golden_swamp": {
+  "label": "Golden Swamp"
+ },
+ "graupel": {
+  "label": "Graupel",
+  "profile": "nomad"
+ },
+ "graveyards": {
+  "label": "Graveyards"
+ },
+ "great_wall": {
+  "label": "Great Wall"
+ },
+ "greenland": {
+  "label": "Greenland"
+ },
+ "haboob": {
+  "label": "Haboob"
+ },
+ "hamburger": {
+  "label": "Hamburger"
+ },
+ "hengehold": {
+  "label": "Hengehold"
+ },
+ "hideout": {
+  "label": "Hideout"
+ },
+ "highland": {
+  "label": "Highland"
+ },
+ "hill_fort": {
+  "label": "Hill Fort"
+ },
+ "hollow_woodlands": {
+  "label": "Hollow Woodlands"
+ },
+ "holy_line": {
+  "label": "Holy Line"
+ },
+ "horn_of_africa": {
+  "label": "Horn of Africa"
+ },
+ "iberia": {
+  "label": "Iberia"
+ },
+ "india": {
+  "label": "India"
+ },
+ "indochina": {
+  "label": "Indochina"
+ },
+ "indonesia": {
+  "label": "Indonesia"
+ },
+ "inner_circle": {
+  "label": "Inner Circle"
+ },
+ "islands": {
+  "label": "Islands",
+  "profile": "islands",
+  "closed": true
+ },
+ "isthmus": {
+  "label": "Isthmus",
+  "profile": "islands",
+  "closed": true
+ },
+ "italy": {
+  "label": "Italy"
+ },
+ "journey_south": {
+  "label": "Journey South"
+ },
+ "jungle_islands": {
+  "label": "Jungle Islands",
+  "profile": "islands",
+  "closed": true
+ },
+ "jungle_lanes": {
+  "label": "Jungle Lanes"
+ },
+ "karsts": {
+  "label": "Karsts"
+ },
+ "kawasan": {
+  "label": "Kawasan"
+ },
+ "kilimanjaro": {
+  "label": "Kilimanjaro"
+ },
+ "land_madness": {
+  "label": "Land Madness"
+ },
+ "land_nomad": {
+  "label": "Land Nomad",
+  "profile": "nomad"
+ },
+ "loch_ness": {
+  "label": "Loch Ness"
+ },
+ "lombardia": {
+  "label": "Lombardia"
+ },
+ "lowland": {
+  "label": "Lowland"
+ },
+ "madagascar": {
+  "label": "Madagascar",
+  "profile": "islands",
+  "closed": true
+ },
+ "mangrove_jungle": {
+  "label": "Mangrove Jungle",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "marketplace": {
+  "label": "Marketplace"
+ },
+ "meadow": {
+  "label": "Meadow"
+ },
+ "mediterranean": {
+  "label": "Mediterranean"
+ },
+ "megarandom": {
+  "label": "MegaRandom",
+  "starts_without_tc": true
+ },
+ "metropolis": {
+  "label": "Metropolis"
+ },
+ "michi": {
+  "label": "Michi",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "mideast": {
+  "label": "Mideast"
+ },
+ "migration": {
+  "label": "Migration",
+  "profile": "islands",
+  "closed": true
+ },
+ "mired": {
+  "label": "Mired",
+  "profile": "nomad"
+ },
+ "moats": {
+  "label": "Moats"
+ },
+ "mongolia": {
+  "label": "Mongolia"
+ },
+ "morass": {
+  "label": "Morass"
+ },
+ "motherland": {
+  "label": "Motherland"
+ },
+ "mountain_dunes": {
+  "label": "Mountain Dunes"
+ },
+ "mountain_pass": {
+  "label": "Mountain Pass",
+  "profile": "nomad"
+ },
+ "mountain_range": {
+  "label": "Mountain Range"
+ },
+ "mountain_ridge": {
+  "label": "Mountain Ridge"
+ },
+ "murkwood": {
+  "label": "Murkwood",
+  "profile": "nomad"
+ },
+ "nile_delta": {
+  "label": "Nile Delta",
+  "profile": "nomad"
+ },
+ "nomad": {
+  "label": "Nomad",
+  "profile": "nomad"
+ },
+ "norse_lands": {
+  "label": "Norse Lands"
+ },
+ "northern_isles": {
+  "label": "Northern Isles",
+  "profile": "islands",
+  "closed": true
+ },
+ "oasis": {
+  "label": "Oasis"
+ },
+ "open_plains": {
+  "label": "Open Plains"
+ },
+ "pacific_islands": {
+  "label": "Pacific Islands",
+  "profile": "islands",
+  "closed": true
+ },
+ "paradise_island": {
+  "label": "Paradise Island"
+ },
+ "philippines": {
+  "label": "Philippines"
+ },
+ "pilgrims": {
+  "label": "Pilgrims",
+  "profile": "nomad"
+ },
+ "prairie": {
+  "label": "Prairie"
+ },
+ "rampart": {
+  "label": "Rampart"
+ },
+ "ravines": {
+  "label": "Ravines"
+ },
+ "ring_fortress": {
+  "label": "Ring Fortress"
+ },
+ "ring_of_water": {
+  "label": "Ring of Water"
+ },
+ "river_divide": {
+  "label": "River Divide"
+ },
+ "rivers": {
+  "label": "Rivers"
+ },
+ "runestones": {
+  "label": "Runestones"
+ },
+ "sacred_springs": {
+  "label": "Sacred Springs"
+ },
+ "salt_marsh": {
+  "label": "Salt Marsh"
+ },
+ "sandbank": {
+  "label": "Sandbank",
+  "profile": "islands",
+  "closed": true
+ },
+ "sandrift": {
+  "label": "Sandrift"
+ },
+ "sardis": {
+  "label": "Sardis"
+ },
+ "scandinavia": {
+  "label": "Scandinavia"
+ },
+ "sea_of_japan_east_sea": {
+  "label": "Sea of Japan (East Sea)",
+  "profile": "islands",
+  "closed": true
+ },
+ "seasons": {
+  "label": "Seasons"
+ },
+ "seize_the_mountain": {
+  "label": "Seize The Mountain"
+ },
+ "serengeti": {
+  "label": "Serengeti"
+ },
+ "sherwood_forest": {
+  "label": "Sherwood Forest"
+ },
+ "shipwreck": {
+  "label": "Shipwreck",
+  "profile": "nomad"
+ },
+ "shoals": {
+  "label": "Shoals"
+ },
+ "shrubland": {
+  "label": "Shrubland"
+ },
+ "siberia": {
+  "label": "Siberia"
+ },
+ "snake_forest": {
+  "label": "Snake Forest",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "snakepit": {
+  "label": "Snakepit",
+  "profile": "arena_fast_castle",
+  "closed": true,
+  "defer": [
+   "gold_mining"
+  ]
+ },
+ "socotra": {
+  "label": "Socotra"
+ },
+ "sprawling_streams": {
+  "label": "Sprawling Streams"
+ },
+ "steppe": {
+  "label": "Steppe",
+  "profile": "nomad"
+ },
+ "stonefront": {
+  "label": "Stonefront"
+ },
+ "strait_of_malacca": {
+  "label": "Strait of Malacca"
+ },
+ "stranded": {
+  "label": "Stranded",
+  "profile": "nomad"
+ },
+ "swirling_river": {
+  "label": "Swirling River"
+ },
+ "team_glaciers": {
+  "label": "Team Glaciers"
+ },
+ "team_islands": {
+  "label": "Team Islands",
+  "profile": "islands",
+  "closed": true
+ },
+ "team_moats": {
+  "label": "Team Moats"
+ },
+ "texas": {
+  "label": "Texas"
+ },
+ "thames": {
+  "label": "Thames"
+ },
+ "the_eye": {
+  "label": "The Eye",
+  "profile": "islands",
+  "closed": true
+ },
+ "the_passage": {
+  "label": "The Passage",
+  "profile": "islands",
+  "closed": true
+ },
+ "twin_forests": {
+  "label": "Twin Forests"
+ },
+ "valley": {
+  "label": "Valley"
+ },
+ "volcanic_island": {
+  "label": "Volcanic Island"
+ },
+ "vulpine": {
+  "label": "Vulpine"
+ },
+ "wade": {
+  "label": "Wade"
+ },
+ "water_nomad": {
+  "label": "Water Nomad",
+  "profile": "nomad"
+ },
+ "west_africa": {
+  "label": "West Africa"
+ },
+ "wolf_hill": {
+  "label": "Wolf Hill"
+ },
+ "yin_yang": {
+  "label": "Yin Yang"
+ },
+ "yucatan": {
+  "label": "Yucatan"
+ }
+}

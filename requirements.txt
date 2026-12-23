@@ -1,0 +1,8 @@
+mss
+opencv-python
+numpy
+rapidocr-onnxruntime
+pillow
+keyboard
+edge-tts
+pytest

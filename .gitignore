@@ -1,0 +1,16 @@
+# Python
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Generated on your own PC (see README): icons from the game and speech files
+templates/
+sounds/
+
+# Personal data: match logs, reports, last choices and screenshots
+logs/
+reports/
+last_setup.json
+tests/data/
+/*.png

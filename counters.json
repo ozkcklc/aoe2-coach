@@ -1,0 +1,834 @@
+{
+ "Amazon Archer": [
+  "knights"
+ ],
+ "Amazon Warrior": [
+  "archers",
+  "knights"
+ ],
+ "Arambai": [
+  "archers",
+  "mangonels"
+ ],
+ "Arbalester": [
+  "skirmishers",
+  "mangonels",
+  "knights"
+ ],
+ "Archer": [
+  "skirmishers",
+  "mangonels",
+  "knights"
+ ],
+ "Archery Range": [
+  "skirmishers"
+ ],
+ "Armored Elephant": [
+  "pikemen"
+ ],
+ "Ballista Elephant": [
+  "knights",
+  "mangonels"
+ ],
+ "Battering Ram": [
+  "knights"
+ ],
+ "Battle Elephant": [
+  "monks",
+  "pikemen"
+ ],
+ "Berserk": [
+  "archers"
+ ],
+ "Blackwood Archers": [
+  "knights"
+ ],
+ "Bolas Rider": [
+  "archers",
+  "skirmishers",
+  "knights"
+ ],
+ "Bombard Cannon": [
+  "knights"
+ ],
+ "Boyar": [
+  "pikemen",
+  "monks"
+ ],
+ "Camel Archer": [
+  "pikemen",
+  "skirmishers",
+  "camels"
+ ],
+ "Camel Rider": [
+  "swordsmen",
+  "monks",
+  "archers"
+ ],
+ "Camel Scout": [
+  "swordsmen",
+  "monks",
+  "archers"
+ ],
+ "Capped Ram": [
+  "knights"
+ ],
+ "Cataphract": [
+  "archers"
+ ],
+ "Cavalier": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Cavalry Archer": [
+  "skirmishers",
+  "scorpions",
+  "knights"
+ ],
+ "Centurion": [
+  "pikemen",
+  "camels"
+ ],
+ "Chakram Thrower": [
+  "knights",
+  "mangonels"
+ ],
+ "Champi Runner": [
+  "knights"
+ ],
+ "Champi Scout": [
+  "knights"
+ ],
+ "Champi Warrior": [
+  "knights"
+ ],
+ "Champion": [
+  "archers"
+ ],
+ "Chu Ko Nu": [
+  "archers",
+  "mangonels"
+ ],
+ "Composite Bowman": [
+  "archers",
+  "mangonels"
+ ],
+ "Condottiero": [
+  "knights",
+  "archers"
+ ],
+ "Conquistador": [
+  "pikemen",
+  "skirmishers",
+  "monks"
+ ],
+ "Coustillier": [
+  "camels",
+  "monks"
+ ],
+ "Crossbowman": [
+  "skirmishers",
+  "mangonels",
+  "knights"
+ ],
+ "Crusader Knight": [
+  "pikemen"
+ ],
+ "Eagle Scout": [
+  "swordsmen",
+  "knights"
+ ],
+ "Eagle Warrior": [
+  "swordsmen",
+  "knights"
+ ],
+ "Eastern Swordsman": [
+  "archers"
+ ],
+ "Elephant Archer": [
+  "pikemen",
+  "skirmishers",
+  "camels"
+ ],
+ "Elite Arambai": [
+  "archers",
+  "mangonels"
+ ],
+ "Elite Ballista Elephant": [
+  "knights",
+  "mangonels"
+ ],
+ "Elite Battle Elephant": [
+  "monks",
+  "pikemen"
+ ],
+ "Elite Berserk": [
+  "archers"
+ ],
+ "Elite Blackwood Archers": [
+  "knights"
+ ],
+ "Elite Bolas Rider": [
+  "archers",
+  "skirmishers",
+  "knights"
+ ],
+ "Elite Boyar": [
+  "pikemen",
+  "monks"
+ ],
+ "Elite Camel Archer": [
+  "pikemen",
+  "skirmishers",
+  "camels"
+ ],
+ "Elite Cataphract": [
+  "archers"
+ ],
+ "Elite Centurion": [
+  "pikemen",
+  "camels"
+ ],
+ "Elite Chakram Thrower": [
+  "knights",
+  "mangonels"
+ ],
+ "Elite Champi Warrior": [
+  "knights"
+ ],
+ "Elite Chu Ko Nu": [
+  "archers",
+  "mangonels"
+ ],
+ "Elite Composite Bowman": [
+  "archers",
+  "mangonels"
+ ],
+ "Elite Conquistador": [
+  "pikemen",
+  "skirmishers",
+  "monks"
+ ],
+ "Elite Coustillier": [
+  "camels",
+  "monks"
+ ],
+ "Elite Eagle Warrior": [
+  "swordsmen",
+  "knights"
+ ],
+ "Elite Elephant Archer": [
+  "pikemen",
+  "skirmishers",
+  "camels"
+ ],
+ "Elite Fire Archer": [
+  "knights",
+  "skirmishers"
+ ],
+ "Elite Fire Lancer": [
+  "swordsmen",
+  "archers"
+ ],
+ "Elite Gbeto": [
+  "archers"
+ ],
+ "Elite Genitour": [
+  "knights"
+ ],
+ "Elite Genoese Crossbowman": [
+  "archers",
+  "mangonels"
+ ],
+ "Elite Ghulam": [
+  "knights"
+ ],
+ "Elite Guecha Warrior": [
+  "knights"
+ ],
+ "Elite Hearth Troop": [
+  "knights"
+ ],
+ "Elite Huskarl": [
+  "knights",
+  "swordsmen"
+ ],
+ "Elite Hussite Wagon": [
+  "mangonels"
+ ],
+ "Elite Ibirapema Warrior": [
+  "archers"
+ ],
+ "Elite Iron Pagoda": [
+  "pikemen",
+  "camels"
+ ],
+ "Elite Jaguar Warrior": [
+  "knights",
+  "archers"
+ ],
+ "Elite Janissary": [
+  "archers",
+  "skirmishers"
+ ],
+ "Elite Jarl": [
+  "camels",
+  "monks"
+ ],
+ "Elite Jomsviking": [
+  "archers"
+ ],
+ "Elite Kamayuk": [
+  "archers"
+ ],
+ "Elite Karambit Warrior": [
+  "knights",
+  "archers"
+ ],
+ "Elite Keshik": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Elite Kipchak": [
+  "archers"
+ ],
+ "Elite Kona": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Elite Konnik": [
+  "pikemen",
+  "monks"
+ ],
+ "Elite Leitis": [
+  "archers"
+ ],
+ "Elite Liao Dao": [
+  "archers"
+ ],
+ "Elite Longbowman": [
+  "knights",
+  "skirmishers"
+ ],
+ "Elite Magyar Huszar": [
+  "pikemen",
+  "camels"
+ ],
+ "Elite Mameluke": [
+  "archers",
+  "pikemen"
+ ],
+ "Elite Mangudai": [
+  "skirmishers",
+  "pikemen",
+  "camels"
+ ],
+ "Elite Monaspa": [
+  "pikemen",
+  "monks"
+ ],
+ "Elite Obuch": [
+  "archers"
+ ],
+ "Elite Organ Gun": [
+  "knights",
+  "mangonels"
+ ],
+ "Elite Plumed Archer": [
+  "knights"
+ ],
+ "Elite Ratha": [
+  "skirmishers",
+  "camels"
+ ],
+ "Elite Rattan Archer": [
+  "knights",
+  "skirmishers",
+  "mangonels"
+ ],
+ "Elite Samurai": [
+  "archers"
+ ],
+ "Elite Serjeant": [
+  "archers"
+ ],
+ "Elite Shotel Warrior": [
+  "archers"
+ ],
+ "Elite Shrivamsha Rider": [
+  "pikemen",
+  "camels"
+ ],
+ "Elite Skirmisher": [
+  "knights"
+ ],
+ "Elite Steppe Lancer": [
+  "knights",
+  "camels",
+  "archers"
+ ],
+ "Elite Tarkan": [
+  "pikemen",
+  "camels"
+ ],
+ "Elite Temple Guard": [
+  "swordsmen"
+ ],
+ "Elite Teutonic Knight": [
+  "archers"
+ ],
+ "Elite Throwing Axeman": [
+  "archers",
+  "mangonels"
+ ],
+ "Elite Tiger Cavalry": [
+  "pikemen"
+ ],
+ "Elite Urumi Swordsman": [
+  "archers"
+ ],
+ "Elite Varangian Guard": [
+  "swordsmen"
+ ],
+ "Elite War Dog": [
+  "swordsmen",
+  "knights"
+ ],
+ "Elite War Elephant": [
+  "pikemen",
+  "monks"
+ ],
+ "Elite War Wagon": [
+  "pikemen",
+  "skirmishers",
+  "camels"
+ ],
+ "Elite White Feather Guard": [
+  "archers"
+ ],
+ "Elite Woad Raider": [
+  "archers",
+  "knights"
+ ],
+ "Fire Archer": [
+  "knights",
+  "skirmishers"
+ ],
+ "Fire Lancer": [
+  "swordsmen",
+  "archers"
+ ],
+ "Flamethrower": [
+  "archers"
+ ],
+ "Flaming Camel": [
+  "archers",
+  "swordsmen"
+ ],
+ "Flemish Militia": [
+  "archers"
+ ],
+ "Gbeto": [
+  "archers"
+ ],
+ "Genitour": [
+  "knights"
+ ],
+ "Genoese Crossbowman": [
+  "archers",
+  "mangonels"
+ ],
+ "Ghulam": [
+  "knights"
+ ],
+ "Grenadier": [
+  "archers",
+  "knights"
+ ],
+ "Guecha Warrior": [
+  "knights"
+ ],
+ "Halberdier": [
+  "archers",
+  "swordsmen"
+ ],
+ "Hand Cannoneer": [
+  "archers"
+ ],
+ "Hearth Troop": [
+  "knights"
+ ],
+ "Heavy Camel Rider": [
+  "swordsmen",
+  "monks",
+  "archers"
+ ],
+ "Heavy Cavalry Archer": [
+  "skirmishers",
+  "scorpions",
+  "knights"
+ ],
+ "Heavy Hei Guang Cavalry": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Heavy Mounted Crossbowman": [
+  "skirmishers",
+  "scorpions",
+  "knights"
+ ],
+ "Heavy Pikeman": [
+  "archers",
+  "swordsmen"
+ ],
+ "Heavy Rocket Cart": [
+  "knights"
+ ],
+ "Heavy Scorpion": [
+  "mangonels",
+  "knights"
+ ],
+ "Heavy Swordsman": [
+  "archers"
+ ],
+ "Hei Guang Cavalry": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Houfnice": [
+  "knights"
+ ],
+ "Huskarl": [
+  "knights",
+  "swordsmen"
+ ],
+ "Hussar": [
+  "pikemen",
+  "camels"
+ ],
+ "Hussite Wagon": [
+  "mangonels"
+ ],
+ "Ibirapema Warrior": [
+  "archers"
+ ],
+ "Imperial Camel Rider": [
+  "swordsmen",
+  "monks",
+  "archers"
+ ],
+ "Imperial Centurion": [
+  "archers"
+ ],
+ "Imperial Legionary": [
+  "knights",
+  "archers"
+ ],
+ "Imperial Skirmisher": [
+  "knights"
+ ],
+ "Iron Pagoda": [
+  "pikemen",
+  "camels"
+ ],
+ "Jaguar Warrior": [
+  "knights",
+  "archers"
+ ],
+ "Janissary": [
+  "archers",
+  "skirmishers"
+ ],
+ "Jarl": [
+  "camels",
+  "monks"
+ ],
+ "Jian Swordsman": [
+  "swordsmen"
+ ],
+ "Jomsviking": [
+  "archers"
+ ],
+ "Kamayuk": [
+  "archers"
+ ],
+ "Karambit Warrior": [
+  "knights",
+  "archers"
+ ],
+ "Keshik": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Kipchak": [
+  "archers"
+ ],
+ "Knight": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Kona": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Konnik": [
+  "pikemen",
+  "monks"
+ ],
+ "Legionary": [
+  "archers"
+ ],
+ "Leitis": [
+  "archers"
+ ],
+ "Liao Dao": [
+  "archers"
+ ],
+ "Light Cavalry": [
+  "pikemen",
+  "camels"
+ ],
+ "Long Swordsman": [
+  "archers"
+ ],
+ "Longbowman": [
+  "knights",
+  "skirmishers"
+ ],
+ "Magyar Huszar": [
+  "pikemen",
+  "camels"
+ ],
+ "Mameluke": [
+  "archers",
+  "pikemen"
+ ],
+ "Man-at-Arms": [
+  "archers"
+ ],
+ "Mangonel": [
+  "knights"
+ ],
+ "Mangudai": [
+  "skirmishers",
+  "pikemen",
+  "camels"
+ ],
+ "Militia": [
+  "archers"
+ ],
+ "Missionary": [
+  "light_cavalry",
+  "archers"
+ ],
+ "Monaspa": [
+  "pikemen",
+  "monks"
+ ],
+ "Monastery": [
+  "light_cavalry"
+ ],
+ "Monk": [
+  "light_cavalry",
+  "archers"
+ ],
+ "Mounted Crossbowman": [
+  "skirmishers",
+  "scorpions",
+  "knights"
+ ],
+ "Mounted Trebuchet": [
+  "knights"
+ ],
+ "Norse Warrior": [
+  "archers"
+ ],
+ "Obuch": [
+  "archers"
+ ],
+ "Onager": [
+  "knights"
+ ],
+ "Organ Gun": [
+  "knights",
+  "mangonels"
+ ],
+ "Packed Trebuchet": [
+  "knights"
+ ],
+ "Pagan Priest": [
+  "light_cavalry",
+  "archers"
+ ],
+ "Paladin": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Pikeman": [
+  "archers",
+  "swordsmen"
+ ],
+ "Plumed Archer": [
+  "knights"
+ ],
+ "Priest": [
+  "light_cavalry",
+  "archers"
+ ],
+ "Ratha": [
+  "skirmishers",
+  "camels"
+ ],
+ "Rattan Archer": [
+  "knights",
+  "skirmishers",
+  "mangonels"
+ ],
+ "Rocket Cart": [
+  "knights"
+ ],
+ "Royal Janissary": [
+  "archers",
+  "skirmishers"
+ ],
+ "Samurai": [
+  "archers"
+ ],
+ "Savar": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Scorpion": [
+  "mangonels",
+  "knights"
+ ],
+ "Scout Cavalry": [
+  "pikemen",
+  "camels"
+ ],
+ "Serjeant": [
+  "archers"
+ ],
+ "Shotel Warrior": [
+  "archers"
+ ],
+ "Shrivamsha Rider": [
+  "pikemen",
+  "camels"
+ ],
+ "Siege Elephant": [
+  "pikemen"
+ ],
+ "Siege Onager": [
+  "knights"
+ ],
+ "Siege Ram": [
+  "knights"
+ ],
+ "Siege Workshop": [
+  "knights"
+ ],
+ "Skirmisher": [
+  "knights"
+ ],
+ "Slinger": [
+  "archers",
+  "knights"
+ ],
+ "Sogdian Cataphract": [
+  "pikemen",
+  "camels",
+  "monks"
+ ],
+ "Spearman": [
+  "archers",
+  "swordsmen"
+ ],
+ "Stable": [
+  "pikemen"
+ ],
+ "Steppe Lancer": [
+  "knights",
+  "camels",
+  "archers"
+ ],
+ "Tarkan": [
+  "pikemen",
+  "camels"
+ ],
+ "Temple Guard": [
+  "swordsmen"
+ ],
+ "Teutonic Knight": [
+  "archers"
+ ],
+ "Throwing Axeman": [
+  "archers",
+  "mangonels"
+ ],
+ "Tiger Cavalry": [
+  "pikemen"
+ ],
+ "Trebuchet": [
+  "knights"
+ ],
+ "Two-Handed Swordsman": [
+  "archers"
+ ],
+ "Urumi Swordsman": [
+  "archers"
+ ],
+ "Varangian Guard": [
+  "swordsmen"
+ ],
+ "War Chariot": [
+  "knights",
+  "mangonels"
+ ],
+ "War Dog": [
+  "swordsmen",
+  "knights"
+ ],
+ "War Elephant": [
+  "pikemen",
+  "monks"
+ ],
+ "War Wagon": [
+  "pikemen",
+  "skirmishers",
+  "camels"
+ ],
+ "Warrior Priest": [
+  "light_cavalry",
+  "archers"
+ ],
+ "White Feather Guard": [
+  "archers"
+ ],
+ "Winged Hussar": [
+  "pikemen",
+  "camels"
+ ],
+ "Woad Raider": [
+  "archers",
+  "knights"
+ ],
+ "Xianbei Raider": [
+  "skirmishers",
+  "camels"
+ ],
+ "Xolotl Warrior": [
+  "pikemen",
+  "camels"
+ ]
+}

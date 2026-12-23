@@ -17,12 +17,12 @@ from pathlib import Path
 import keyboard
 
 from audio import AudioManager
-from calibrate import LAYOUT, align
+from calibrate import LAYOUT, TOP_REGION, align
 from game_window import GameWindow, MatchEnd
 from logic import Coach, add_civs, add_maps, civ_names
 from report import MatchReport
 from setup_window import ask, load_last
-from vision import ECO_FIELDS, TC_ITEMS, TEMPLATE_DIR, ImageSource, ScreenSource, Vision
+from vision import ECO_FIELDS, TC_ITEMS, TEMPLATE_DIR, ScreenshotSource, ScreenSource, Vision
 
 HERE = Path(__file__).parent
 
@@ -49,16 +49,17 @@ def main():
         setup = ask(config)
         if setup is None:
             sys.exit("The window was closed. The coach was not started.")
-    source = ImageSource(args.image) if args.image else ScreenSource(settings["monitor"])
+    source = ScreenshotSource(args.image) if args.image else ScreenSource(settings["monitor"])
+    if source.size[1] < 1080 and source.scale != 1:
+        print("Warning: the screen is lower than 1080 pixels. Small numbers may be read incorrectly.")
     if settings["auto_align"]:
-        region = {"top": 0, "left": 0, "width": 1200, "height": 200}
-        rois = align(source, region)
+        rois = align(source, TOP_REGION)
         if rois is None and not args.image:
             print("Waiting to see the game's top bar. Switch to the game ... (Ctrl+C stops)")
             try:
                 while rois is None:
                     time.sleep(1)
-                    rois = align(source, region)
+                    rois = align(source, TOP_REGION)
             except KeyboardInterrupt:
                 sys.exit("Stopped.")
             print("Found.")

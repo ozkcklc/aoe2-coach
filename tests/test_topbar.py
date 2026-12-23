@@ -10,10 +10,10 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from calibrate import find_anchor, place_rois  # noqa: E402
+from calibrate import TOP_REGION, align, find_anchor, place_rois  # noqa: E402
 from logic import Reading  # noqa: E402
 from make_icons import VILLAGER_ICON, render_player  # noqa: E402
-from vision import AGE_ITEMS, ECO_TECHS, OTHER_TECHS, TC_ITEMS, WAR_TECHS, IconLibrary, ImageSource, Vision, load_templates, match_icon, parse_age  # noqa: E402
+from vision import AGE_ITEMS, ECO_TECHS, OTHER_TECHS, TC_ITEMS, WAR_TECHS, IconLibrary, ImageSource, ScreenshotSource, Vision, load_templates, match_icon, parse_age  # noqa: E402
 
 if not (ROOT / "tests/data").exists():
     pytest.skip("needs screenshots from the game, which are not in the repository", allow_module_level=True)
@@ -53,6 +53,41 @@ def test_advancing_to_feudal():
     left, top, _ = find_anchor(image)
     vision = Vision(Source(image), place_rois(left, top), 0.85)
     assert vision.read() == Reading((23, 35), 385, 6, 4, "unknown", None, True, 360, 50, 7, 0, 0, 22, 0, 0, stone=200)
+
+
+def screenshot(tmp_path, name, height, ui=1.0):
+    """A whole screen of the given height with a real top bar, scaled the way the game would do it."""
+    bar = ImageSource(ROOT / f"tests/data/{name}.png").image
+    screen = np.zeros((round(2160 / ui), max(bar.shape[1], round(3840 / ui)), 3), np.uint8)
+    screen[:bar.shape[0], :bar.shape[1]] = bar
+    k = height / screen.shape[0]
+    small = cv2.resize(screen, (round(screen.shape[1] * k), height), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(str(tmp_path / "screen.png"), small)
+    return ScreenshotSource(tmp_path / "screen.png")
+
+
+@pytest.mark.parametrize("height, ui", [(2160, 1), (1600, 1), (1440, 1), (1200, 1), (1080, 1), (2160, 0.8), (1440, 1.2)])
+def test_other_screen_sizes(tmp_path, height, ui):
+    expected = {"topbar_dark": Reading((4, 5), 200, 0, 3, "villager", "dark", False, 150, 100, 0, 0, 0, 3, 1, 0, stone=200),
+                "topbar_idle": Reading((7, 15), 190, 0, 4, None, "dark", False, 50, 100, 2, 0, 0, 6, 0, 0, stone=200),
+                "topbar_advancing": Reading((23, 35), 385, 6, 4, "unknown", None, True, 360, 50, 7, 0, 0, 22, 0, 0, stone=200)}
+    for name, reading in expected.items():
+        source = screenshot(tmp_path, name, height, ui)
+        rois = align(source, TOP_REGION)
+        assert rois and source.scale == pytest.approx(height / 2160 * ui, rel=0.01), name
+        assert Vision(source, rois, 0.85).read() == reading, name
+
+
+@pytest.mark.parametrize("height", [1440, 1080])
+def test_queue_on_smaller_screens(tmp_path, height):
+    roi = {"queue_box": {"top": 0, "left": 0, "width": 540, "height": 78}}
+    for name, expected in {"queue_loom_villager": ("villager", 1, 0, ("loom",)), "queue_female_dimmed": ("villager", 1, 0, ()),
+                           "queue_empty": (None, 0, 0, ()), "queue_three_tcs": ("villager", 3, 0, ())}.items():
+        image = queue(name)[19:97, 1:] if name == "queue_three_tcs" else queue(name)
+        screen = np.zeros((2160, 3840, 3), np.uint8)
+        screen[:image.shape[0], :image.shape[1]] = image
+        cv2.imwrite(str(tmp_path / "s.png"), cv2.resize(screen, (height * 16 // 9, height), interpolation=cv2.INTER_AREA))
+        assert Vision(ScreenshotSource(tmp_path / "s.png"), roi, 0.85).read_queue() == expected, name
 
 
 def test_finds_topbar_when_shifted():
@@ -160,6 +195,25 @@ def test_total_villagers_up_to_three_digits(count):
     assert vision.read(False, ("villagers",)).villagers == count
 
 
+@pytest.mark.parametrize("height", [1440, 1080])
+def test_villager_counts_on_smaller_screens(tmp_path, height):
+    from PIL import Image, ImageDraw, ImageFont
+    left, top, _ = find_anchor(BAR)
+    box = place_rois(left, top)["villagers_box"]
+    right, middle = box["left"] + box["width"] - 5, box["top"] + box["height"] // 2
+    font = ImageFont.truetype("timesbd.ttf", 28)
+    vision = Vision(Source(BAR), place_rois(left, top), 0.85, {})
+    for count in (0, 2, 5, 8, 12, 17, 28, 44, 99, 106, 120):
+        picture = Image.new("RGB", (3840, 2160))
+        picture.paste(Image.fromarray(BAR[:, :, ::-1]))
+        draw = ImageDraw.Draw(picture)
+        draw.rectangle((right - 16, box["top"] + 1, right + 1, box["top"] + box["height"] - 2), fill=(0, 0, 0))
+        draw.text((right, middle), str(count), font=font, fill="white", anchor="rm", stroke_width=1, stroke_fill="black")
+        picture.resize((height * 16 // 9, height), Image.Resampling.BOX).save(tmp_path / "s.png")
+        vision.source = ScreenshotSource(tmp_path / "s.png")
+        assert vision.read(False, ("villagers",)).villagers == count
+
+
 def test_game_icons_match_what_was_seen_on_screen():
     library = IconLibrary()
     for name, images in load_templates().items():
@@ -227,6 +281,6 @@ def test_age_icon_means_advancing(monkeypatch):
     monkeypatch.setattr(vision, "identify", lambda icon, padded: icon)
     for icons, expected in (([("feudal_age", None, False)], True), ([("villager", None, False)], False),
                             ([("castle_age", None, True), ("villager", None, False)], False)):
-        monkeypatch.setattr(module, "queue_icons", lambda region, icons=icons: icons)
+        monkeypatch.setattr(module, "queue_icons", lambda region, scaled=False, icons=icons: icons)
         item, working, others, techs = vision.read_queue()
         assert vision.age_icon is expected and others == 0 and techs == ()

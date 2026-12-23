@@ -35,7 +35,7 @@ The build orders and villager splits are rules of thumb, not professional build 
 
 - Windows 10 or 11
 - Age of Empires II: Definitive Edition **installed through Steam**
-- The game running at **3840x2160 (4K)** on the main monitor. The positions and icon sizes are only measured at this resolution
+- A screen of at least **1920x1080**, with the game on the main monitor. It is developed and used at 3840x2160 (4K). 1920x1080, 1920x1200, 2560x1440 and 2560x1600 are supported but new: they are tested with scaled-down 4K screenshots, not yet in real matches
 - The game language set to **English**, because the age, civ and unit names are read as text
 - Python 3.12 and ffmpeg (step 1 below shows how to install them)
 - An internet connection for the installation and for creating the sounds
@@ -95,7 +95,7 @@ venv\Scripts\python generate_sounds.py
 
 In the options of Age of Empires II: Definitive Edition, check that:
 
-- the resolution is **3840x2160**
+- the resolution is at least **1920x1080**
 - the language is **English**
 - the game is shown on your main monitor
 
@@ -146,7 +146,7 @@ Everything can be adjusted in `config.json`. Some useful places:
 
 ## Troubleshooting
 
-**It keeps waiting for the top bar.** Check that the game runs at 3840x2160, is visible on the right monitor, and that you have run `make_icons.py`.
+**It keeps waiting for the top bar.** Check that the game is visible on the right monitor, that the resolution is at least 1920x1080, and that you have run `make_icons.py`.
 
 **Values are read incorrectly.** Take a screenshot and see what the coach reads:
 
@@ -155,7 +155,7 @@ venv\Scripts\python calibrate.py shot test.png
 venv\Scripts\python main.py --image test.png
 ```
 
-You can mark the fields by hand with `calibrate.py rois test.png`. The icon sizes still expect 4K.
+You can mark the fields by hand with `calibrate.py rois test.png`.
 
 **"Cannot find AoE2DE in Steam".** The icons can only be created from the Steam version of the game.
 
@@ -175,7 +175,8 @@ You can mark the fields by hand with `calibrate.py rois test.png`. The icon size
 
 Not done yet, most important first:
 
-- [ ] **More screen sizes**, such as 1920x1080 and 2560x1440, and other UI scales. Only 3840x2160 works today
+- [ ] **Confirm smaller screens in real matches.** If you play at 1920x1080 or 2560x1440, please open an issue and say how it works, preferably with a screenshot
+- [ ] Ultrawide screens, which have not been tested
 - [ ] **Easier installation** without having to set up Python
 - [ ] **More game languages.** Age, civ and unit names can only be read in English today
 - [ ] Recognise military icons in every player colour
@@ -212,7 +213,7 @@ venv\Scripts\python -m pytest
 
 Tests that need screenshots from the game are skipped, because those are not in the repository.
 
-Bug reports and pull requests are welcome. Support for more resolutions, and corrections from native speakers of the translated languages, would help the most.
+Bug reports and pull requests are welcome. Reports from other screen sizes, and corrections from native speakers of the translated languages, would help the most.
 
 ## License
 

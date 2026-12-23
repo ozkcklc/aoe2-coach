@@ -17,7 +17,7 @@ import cv2
 import mss
 import mss.tools
 
-from vision import ICON_BOX, TC_ITEMS, TEMPLATE_DIR, ImageSource
+from vision import FULL_HEIGHT, ICON_BOX, TC_ITEMS, TEMPLATE_DIR, ImageSource, ScreenshotSource
 
 CONFIG = Path(__file__).parent / "config.json"
 ANCHOR = TEMPLATE_DIR / "anchor.png"  # the wood icon, which every field is measured from
@@ -41,6 +41,9 @@ LAYOUT = {
     "age_bar": (1236, 24, 5, 24),
 }
 
+BOTTOM = ("civ_box", "unit_box")
+TOP_REGION = {"top": 0, "left": 0, "width": 1200, "height": 200}
+
 
 def load():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -60,12 +63,32 @@ def find_anchor(image):
 
 def align(source, region):
     """Find the top bar in a region of the source. Return the fields or None."""
-    left, top, score = find_anchor(source.grab(region))
-    return place_rois(left, top) if score >= 0.9 else None
+    def score(scale):
+        source.scale = scale
+        return find_anchor(source.grab(region))[2]
+
+    base = source.scale
+    best = score(base)
+    if best < 0.9:  # another UI scale in the game
+        found = max((base * n / 100 for n in range(50, 151, 3)), key=score)
+        if score(found) < 0.75:
+            source.scale = base
+            return None
+        base, best = found, score(found)
+    if best < 0.99:
+        found = max((base * n / 200 for n in range(194, 207)), key=score)
+        if score(found) > best + 0.004:  # otherwise the screen height is the better guess
+            base = found
+    source.scale = base
+    left, top, best = find_anchor(source.grab(region))
+    if best < 0.9:
+        return None
+    return place_rois(left, top, source.height)
 
 
-def place_rois(left, top):
-    return {n: {"top": max(0, top + t), "left": max(0, left + l), "width": w, "height": h}
+def place_rois(left, top, height=FULL_HEIGHT):
+    """height is the height of the screen in 4K pixels: the bottom panel follows the bottom edge."""
+    return {n: {"top": max(0, top + t + (height - FULL_HEIGHT if n in BOTTOM else 0)), "left": max(0, left + l), "width": w, "height": h}
             for n, (l, t, w, h) in LAYOUT.items()}
 
 
@@ -96,16 +119,17 @@ def main():
         print(f"Saved: {a.image} ({shot.width}x{shot.height})")
         return
 
-    image = ImageSource(a.image).image
+    source = ScreenshotSource(a.image)
+    rois = align(source, TOP_REGION)
+    width, height = source.size
+    image = source.grab({"left": 0, "top": 0, "width": round(width / source.scale), "height": round(height / source.scale)})
     if a.command == "auto":
-        left, top, score = find_anchor(image)
-        if score < 0.9:
-            print(f"Top bar not found (similarity {score:.2f}). Is the game visible at 3840x2160 "
-                  "with the same UI scale? Otherwise use: python calibrate.py rois")
+        if rois is None:
+            print("Top bar not found. Is the game visible? Otherwise use: python calibrate.py rois")
             raise SystemExit(1)
-        config["rois"] = place_rois(left, top)
+        config["rois"] = rois
         save_config(config)
-        print(f"The fields are saved (similarity {score:.2f}). Check with: python main.py --image {a.image}")
+        print(f"The fields are saved (scale {source.scale:.3f}). Check with: python main.py --image {a.image}")
     elif a.command == "rois":
         if a.name and a.name not in LAYOUT:
             p.error(f"unknown field. Choose from: {', '.join(LAYOUT)}")

@@ -31,6 +31,8 @@ ECO_FIELDS = ("food", "gold", "stone", "wood_vills", "gold_vills", "stone_vills"
 STRIPS = 5
 SLOT_PITCH = 75  # distance between the icons in the queue
 ICON_BOX = (18, 14, 40, 36)  # the middle of the icon in a slot: without count and frame
+DIGIT_WIDTH = 14  # from one digit to the next in the small numbers. A thin 0 can split in two, so shapes are not counted
+FULL_HEIGHT = 2160  # everything is measured at 3840x2160
 MAX_UNKNOWN = 60
 SLACK = 2  # pixels an icon may be shifted
 
@@ -82,7 +84,13 @@ def match_icon(region, tpl):
     return float(np.sort(np.stack(maps), axis=0)[1:].mean(axis=0).max())
 
 
-def queue_icons(region):
+def frame_line(rows):
+    """The most even of the bright rows."""
+    brightest = max(row.mean() for row in rows)
+    return min((row for row in rows if row.mean() >= 0.8 * brightest), key=lambda row: row.std(axis=0).max())
+
+
+def queue_icons(region, scaled=False):
     """(middle of the icon, the same with some margin, waiting) for each occupied slot in the queue.
 
     An occupied slot is recognised by its single-coloured frame. An icon waiting behind something else in
@@ -90,14 +98,19 @@ def queue_icons(region):
     """
     icons = []
     left, top, width, height = ICON_BOX
+    spread, contrast = (6, 1.5) if scaled else (3, 2)  # scaling blurs the thin lines of the frame
     if region.shape[0] <= SLOT_PITCH:
         return []
     for x in range(0, region.shape[1] - SLOT_PITCH + 3, SLOT_PITCH):
         # Single-coloured bright line at top and bottom, darker just below the top one. Ratios also work when the menu dims the picture
         top_line, below, bottom_line = (region[y, x + 4:x + 68].astype(float) for y in (1, 2, 73))
-        if (max(top_line.std(axis=0).max(), bottom_line.std(axis=0).max()) > 3
+        if scaled:  # and may move them a pixel or two
+            rows = region[:, x + 4:x + 68].astype(float)
+            top_line, bottom_line = frame_line(rows[:3]), frame_line(rows[71:76])
+            below = min(rows[2:5], key=np.mean)
+        if (max(top_line.std(axis=0).max(), bottom_line.std(axis=0).max()) > spread
                 or min(top_line.mean(), bottom_line.mean()) < 10
-                or top_line.mean() < 2 * below.mean()):
+                or top_line.mean() < contrast * below.mean()):
             break
         y, a = slice(top - SLACK, top + height + SLACK), x + left
         slot = region[4:70, x + 4:x + 68]
@@ -105,6 +118,24 @@ def queue_icons(region):
         icons.append((region[top:top + height, a:a + width],
                       region[y, a - SLACK:a + width + SLACK], bool(waiting)))
     return icons
+
+
+def only_digits(gray):
+    """(cut-out with only the digits, number of digits). Digits are bright shapes of full height, unlike the figure and the frame around them. (None, 0) if there are none."""
+    count, labels, stats, _ = cv2.connectedComponentsWithStats((gray > 110).astype(np.uint8), connectivity=8)
+    digits = [i for i in range(1, count) if 0.45 * gray.shape[0] <= stats[i, cv2.CC_STAT_HEIGHT] <= 0.85 * gray.shape[0]
+              and stats[i, cv2.CC_STAT_LEFT] + stats[i, cv2.CC_STAT_WIDTH] < gray.shape[1] - 1]
+    if not digits:
+        return None, 0
+    # Thin strokes can break: also take larger pieces right next to a digit, such as the left curve of a 9
+    near = set(np.unique(labels[cv2.dilate(np.isin(labels, digits).astype(np.uint8), np.ones((3, 5), np.uint8)) > 0]))
+    digits += [i for i in near - {0, *digits} if stats[i, cv2.CC_STAT_HEIGHT] >= 0.2 * gray.shape[0]
+               and stats[i, cv2.CC_STAT_LEFT] + stats[i, cv2.CC_STAT_WIDTH] < gray.shape[1] - 1]
+    mask = cv2.dilate(np.isin(labels, digits).astype(np.uint8), np.ones((5, 5), np.uint8))
+    ys, xs = np.where(np.isin(labels, digits))
+    margin = 4  # room around the digits; measured to give the most reliable OCR
+    return np.where(mask > 0, gray, 0).astype(np.uint8)[
+        max(0, ys.min() - margin):ys.max() + 1 + margin, max(0, xs.min() - margin):xs.max() + 1 + margin], round((xs.max() - xs.min() + 4) / DIGIT_WIDTH)
 
 
 def load_templates(folder=TEMPLATE_DIR):
@@ -162,15 +193,59 @@ class IconLibrary:
         return self.names[i], float(result[i])
 
 
-class ScreenSource:
+class ScaledSource:
+    """All fields and icons are measured at 3840x2160. Other sizes are scaled to match.
+
+    scale is real pixels per 4K pixel. It follows the screen height until align() in calibrate.py has measured it.
+    """
+
+    def __init__(self, width, height):
+        self.size = width, height
+        self.scale = height / FULL_HEIGHT
+
+    @property
+    def height(self):
+        """Height of the screen in 4K pixels."""
+        return round(self.size[1] / self.scale)
+
+    def grab(self, roi):
+        if self.scale == 1:
+            return self.pixels(roi["left"], roi["top"], roi["width"], roi["height"])
+        s = self.scale
+        left, top = int(roi["left"] * s), int(roi["top"] * s)
+        width = min(int(np.ceil((roi["left"] + roi["width"]) * s)) + 1, self.size[0]) - left
+        height = min(int(np.ceil((roi["top"] + roi["height"]) * s)) + 1, self.size[1]) - top
+        if width <= 0 or height <= 0:
+            return np.zeros((0, 0, 3), np.uint8)
+        # Pixel centres: 4K pixel x lies at (x + 0.5) * s - 0.5
+        matrix = np.float64([[s, 0, (roi["left"] + 0.5) * s - 0.5 - left], [0, s, (roi["top"] + 0.5) * s - 0.5 - top]])
+        return cv2.warpAffine(self.pixels(left, top, width, height), matrix, (roi["width"], roi["height"]),
+                              flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+
+
+class ScreenSource(ScaledSource):
     def __init__(self, monitor):
         self.sct = mss.mss()
         self.origin = self.sct.monitors[monitor]
+        super().__init__(self.origin["width"], self.origin["height"])
 
-    def grab(self, roi):
-        box = {**roi, "left": roi["left"] + self.origin["left"],
-               "top": roi["top"] + self.origin["top"]}
+    def pixels(self, left, top, width, height):
+        box = {"left": left + self.origin["left"], "top": top + self.origin["top"], "width": width, "height": height}
         return np.asarray(self.sct.grab(box))[:, :, :3].copy()
+
+
+class ScreenshotSource(ScaledSource):
+    """A screenshot of the whole screen. A cut-out (less than 700 pixels high) is taken as 4K."""
+
+    def __init__(self, path):
+        self.image = ImageSource(path).image
+        height, width = self.image.shape[:2]
+        super().__init__(width, height)
+        if height < 700:
+            self.scale = 1
+
+    def pixels(self, left, top, width, height):
+        return self.image[top:top + height, left:left + width].copy()
 
 
 class ImageSource:
@@ -216,19 +291,32 @@ class Vision:
         cached = self._ocr_cache.get(roi_name)
         if cached is not None and cv2.absdiff(img, cached[0]).max() < 12:
             return cached[1]  # unchanged field: save the OCR call
+        digits = None
         if roi_name.endswith("_vills_box") or roi_name == "villagers_box":
             # White digits on top of the icon: in the darkest colour channel, yellow gold and red meat disappear
             gray = img.min(axis=2)
+            if getattr(self.source, "scale", 1) != 1:
+                digits, count = only_digits(gray)
         else:
             gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        scale = 48 / gray.shape[0]
-        big = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
-        big = cv2.copyMakeBorder(big, 8, 8, 16, 16, cv2.BORDER_REPLICATE)
-        result, _ = self.ocr(cv2.cvtColor(big, cv2.COLOR_GRAY2BGR),
-                             use_det=False, use_cls=False, use_rec=True)
-        text = result[0][0] if result and float(result[0][1]) >= 0.5 else ""
+        if digits is None:
+            text = self._ocr(gray, 48, 8)
+        else:
+            text = self._ocr(digits, 44, 4)
+            if len(str(parse_number(text) or 0)) < count:  # a digit may be missing: read it again with inverted colours
+                first, text = text, self._ocr(255 - digits, 40, 6)
+                if len(str(parse_number(text) or 0)) < count and parse_number(first) != parse_number(text):
+                    text = ""  # rather nothing than a wrong number
         self._ocr_cache[roi_name] = (img, text)
         return text
+
+    def _ocr(self, gray, text_height, pad):
+        scale = text_height / gray.shape[0]
+        big = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+        big = cv2.copyMakeBorder(big, pad, pad, 2 * pad, 2 * pad, cv2.BORDER_REPLICATE)
+        result, _ = self.ocr(cv2.cvtColor(big, cv2.COLOR_GRAY2BGR),
+                             use_det=False, use_cls=False, use_rec=True)
+        return result[0][0] if result and float(result[0][1]) >= 0.5 else ""
 
     def score(self, region, name):
         return max((match_icon(region, t) for t in self.templates.get(name, ())), default=0.0)
@@ -251,7 +339,7 @@ class Vision:
         Each TC has its own icon in the queue. Other icons are almost always military; known upgrades are not counted.
         """
         region = self.source.grab(self.rois["queue_box"])
-        icons = [(self.identify(icon, padded), waiting) for icon, padded, waiting in queue_icons(region)]
+        icons = [(self.identify(icon, padded), waiting) for icon, padded, waiting in queue_icons(region, getattr(self.source, "scale", 1) != 1)]
         found = {name for name, _ in icons}
         self.age_icon = any(name in AGE_ITEMS and not waiting for name, waiting in icons)
         self.queued_units = tuple(name[len(UNIT):] for name, _ in icons if name.startswith(UNIT))

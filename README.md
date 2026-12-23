@@ -171,6 +171,18 @@ You can mark the fields by hand with `calibrate.py rois test.png`. The icon size
 - It does not see attacks coming. The warning to protect your villagers comes after you have lost some.
 - Military icons are not always recognised in every player colour, which can make the upgrade advice less precise.
 
+## Roadmap
+
+Not done yet, most important first:
+
+- [ ] **More screen sizes**, such as 1920x1080 and 2560x1440, and other UI scales. Only 3840x2160 works today
+- [ ] **Easier installation** without having to set up Python
+- [ ] **More game languages.** Age, civ and unit names can only be read in English today
+- [ ] Recognise military icons in every player colour
+- [ ] Notice when a Town Center is lost
+- [ ] Have native speakers check the Spanish, Chinese, German and Turkish texts
+- [ ] More spoken languages, starting with French and Portuguese
+
 ## Privacy
 
 Matches are logged in `logs/` and `reports/` on your own PC, and nothing is uploaded. Only `generate_sounds.py` uses the internet, to turn the coach's fixed phrases into speech.

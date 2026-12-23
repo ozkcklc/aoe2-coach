@@ -181,6 +181,8 @@ def main():
     with ThreadPoolExecutor(6) as pool:
         failed = [f for f in pool.map(make, todo) if f]
     print(f"{len(todo) - len(failed)} created, {len(failed)} missing. Run again if any are missing.")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

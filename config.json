@@ -792,7 +792,8 @@
     },
     "huns": {
       "label": "Huns",
-      "style": "cavalry"
+      "style": "cavalry",
+      "no_houses": true
     },
     "incas": {
       "label": "Inca",

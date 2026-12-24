@@ -55,6 +55,13 @@ def test_house_margin_follows_age(coach, age, pop, expected):
     assert ("house" in run(coach, 2, age=age, pop=pop, food_vills=45)) is expected
 
 
+@pytest.mark.parametrize("civ,expected", [("huns", False), ("britons", True)])
+@pytest.mark.parametrize("age,pop", [("dark", (14, 15)), ("feudal", (34, 35)), ("castle", (79, 80)), ("imperial", (149, 150))])
+def test_huns_are_never_told_to_build_a_house(civ, expected, age, pop):
+    coach = configured("arabia", civ, "medium")
+    assert ("house" in run(coach, 10, age=age, pop=pop, food_vills=45)) is expected
+
+
 def test_single_ocr_misread_gives_no_alarm(coach):
     run(coach, 2)
     assert coach.update(reading(pop=(10, 11)), 2.5) == []

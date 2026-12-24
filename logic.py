@@ -289,7 +289,8 @@ class Coach:
         cap = self.settings["pop_cap"]
         alarms = []
 
-        if not no_tc_yet and maximum < cap and maximum - current <= self.settings["house_margin"][age]:
+        needs_houses = not no_tc_yet and not self.civs[self.civ].get("no_houses")
+        if needs_houses and maximum < cap and maximum - current <= self.settings["house_margin"][age]:
             alarms.append("house")
 
         # In Dark Age an unknown icon is almost always the TC. Later it is typically military.

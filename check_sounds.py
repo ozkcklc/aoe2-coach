@@ -16,4 +16,4 @@ for code in languages:
     known = {n for c, n in sounds if c in (code, "en")}
     print(f"Missing text in {code}:", ", ".join(danish - known) or "none")
 print("Without text:", ", ".join(set(audio.PRIORITY) - danish) or "none")
-print("Missing cooldown:", ", ".join(set(audio.PRIORITY) - set(config["settings"]["cooldowns"])) or "none")
+print("Missing cooldown:", ", ".join({audio.SAME_COOLDOWN.get(n, n) for n in audio.PRIORITY} - set(config["settings"]["cooldowns"])) or "none")

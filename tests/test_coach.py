@@ -52,13 +52,37 @@ def test_all_good_is_silent(coach):
     ("castle", (199, 200), False), ("imperial", (134, 135), True), ("imperial", (116, 135), False), ("imperial", (190, 200), False),
 ])
 def test_house_margin_follows_age(coach, age, pop, expected):
-    assert ("house" in run(coach, 2, age=age, pop=pop, food_vills=45)) is expected
+    assert bool({"house", "two_houses"} & set(run(coach, 2, age=age, pop=pop, food_vills=45))) is expected
 
 
 @pytest.mark.parametrize("docks,free,expected", [(0, 4, False), (1, 6, True), (1, 7, False), (2, 9, True), (2, 10, False), (9, 20, True), (9, 21, False)])
 def test_house_comes_earlier_when_more_buildings_work(coach, docks, free, expected):
     """E.g. Nomad: a Town Center and docks making fishing ships."""
     assert ("house" in run(coach, 5, pop=(20, 20 + free), tc_working=1, other_working=docks)) is expected
+
+
+@pytest.mark.parametrize("civ,age,pop,wood,expected", [
+    ("britons", "castle", (74, 80), 100, ["house"]),  # 6 free, 11 with one house: enough
+    ("britons", "castle", (75, 80), 100, ["two_houses"]),  # 5 free, 10 with one house: still too few
+    ("britons", "castle", (75, 80), 49, ["house"]),  # only wood for one
+    ("britons", "castle", (75, 80), None, ["house"]),
+    ("britons", "imperial", (193, 195), 100, ["house"]),  # one house reaches 200
+    ("incas", "castle", (75, 80), 100, ["house"]),  # their houses have room for 10
+    ("incas", "imperial", (145, 150), 100, ["two_houses"]),
+    ("huns", "castle", (75, 80), 100, []),
+])
+def test_two_houses_when_one_is_not_enough(civ, age, pop, wood, expected):
+    coach = configured("arabia", civ, "medium")
+    alarms = run(coach, 5, age=age, pop=pop, wood=wood, food_vills=45)
+    assert [a for a in alarms if "house" in a] == expected
+
+
+def test_one_and_two_houses_share_the_cooldown():
+    now = [0.0]
+    audio = AudioManager({"house": 15}, play=lambda *a: None, clock=lambda: now[0])
+    assert audio.alarm("house") and not audio.alarm("two_houses")
+    now[0] = 16
+    assert audio.alarm("two_houses") and not audio.alarm("house")
 
 
 def test_house_margin_does_not_flicker_between_two_units(coach):
@@ -72,7 +96,7 @@ def test_house_margin_does_not_flicker_between_two_units(coach):
 @pytest.mark.parametrize("age,pop", [("dark", (14, 15)), ("feudal", (34, 35)), ("castle", (79, 80)), ("imperial", (149, 150))])
 def test_huns_are_never_told_to_build_a_house(civ, expected, age, pop):
     coach = configured("arabia", civ, "medium")
-    assert ("house" in run(coach, 10, age=age, pop=pop, food_vills=45)) is expected
+    assert bool({"house", "two_houses"} & set(run(coach, 10, age=age, pop=pop, food_vills=45))) is expected
 
 
 def test_single_ocr_misread_gives_no_alarm(coach):
@@ -325,7 +349,7 @@ def test_imperial_is_not_silent(coach):
     """From a real match: 134/135 pop, 3418 wood and no alarms."""
     base = dict(age="imperial", pop=(134, 135), food=413, gold=500, food_vills=45, wood_vills=25,
                 gold_vills=30, villagers=105, other_working=3)
-    assert run(coach, 30, wood=3418, **base) == ["house"]
+    assert run(coach, 30, wood=3418, **base) == ["two_houses"]
     calm = base | dict(pop=(134, 160), wood=300)
     assert run(coach, 30, start=31, **calm) == []
     assert run(coach, 30, start=62, **(calm | dict(other_working=0))) == ["army"]
@@ -340,7 +364,7 @@ def test_imperial_builds_army_until_200_pop(coach):
     run(coach, 60, pop=(150, 200), **base)
     assert run(coach, 25, start=61, pop=(194, 200), **base) == ["army"]
     assert run(coach, 25, start=87, pop=(200, 200), **base) == ["attack"]
-    assert run(coach, 25, start=113, pop=(150, 150), **base) == ["house"]
+    assert run(coach, 25, start=113, pop=(150, 150), **base) == ["two_houses"]
 
 
 def test_trade_when_gold_runs_out(coach):

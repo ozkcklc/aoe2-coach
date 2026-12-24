@@ -7,12 +7,13 @@ import winsound
 from pathlib import Path
 
 SOUND_DIR = Path(__file__).parent / "sounds"
-PRIORITY = {"house": 1, "villager": 2, "click_up": 3, "click_castle": 3, "click_imperial": 3,
+PRIORITY = {"house": 1, "two_houses": 1, "villager": 2, "click_up": 3, "click_castle": 3, "click_imperial": 3,
             "idle": 4, "farm": 5, "pasture": 5, "imperial_buildings": 3, "feudal_buildings": 3, "castle_buildings": 3, "vills_stone": 6, "stone_done": 6, "army": 5, "attack": 3, "harass": 4, "protect": 0, "gold_to_wood": 5, "spend_food": 6, "spend_wood": 6, "spend_gold": 6, "trade": 6, "sell_food": 6, "sell_wood": 6, "buy_food": 6,
             "vills_food": 6, "vills_wood": 6, "vills_gold": 6}
 PRIORITY |= {f"counter_{u}": 1 for u in (
     "skirmishers", "archers", "knights", "scouts", "pikemen", "camels", "swordsmen", "eagles", "mangonels",
     "scorpions", "monks", "light_cavalry", "champi")}
+SAME_COOLDOWN = {"two_houses": "house"}  # two versions of the same message
 PLAN = 0  # the plan comes before anything that is waiting
 PLAN_GAP_SEC = 0.6  # pause between the parts of the plan
 MAX_WAIT_SEC = 3.0  # an alarm that has waited longer than this is out of date
@@ -49,9 +50,10 @@ class AudioManager:
         if self.plans:
             return False  # the plan must not be interrupted; the alarm returns afterwards if it still applies
         now = self.clock()
-        if name in self.last and now - self.last[name] < self.cooldowns[name]:
+        timer = SAME_COOLDOWN.get(name, name)
+        if timer in self.last and now - self.last[timer] < self.cooldowns[timer]:
             return False
-        self.last[name] = now
+        self.last[timer] = now
         self.items.put((PRIORITY[name], next(self.counter), name, now + MAX_WAIT_SEC))
         return True
 

@@ -14,6 +14,8 @@ SMITHY = BLACKSMITH_TECHS | {"iron_casting", "blast_furnace", "chain_barding", "
 MAX_SPLIT = 60  # the largest number of villagers on one resource that has a sound
 TC_WOOD = 275  # civs can have their own prices in config.json
 FARM_WOOD = 60
+HOUSE_WOOD = 25
+HOUSE_ROOM = 5  # civs can have their own in config.json
 TC_ROOM = 5  # population room from one TC
 
 
@@ -291,8 +293,11 @@ class Coach:
         alarms = []
 
         needs_houses = not no_tc_yet and not self.civs[self.civ].get("no_houses")
-        if needs_houses and maximum < cap and maximum - current <= self._house_margin(age, r, now):
-            alarms.append("house")
+        if needs_houses and maximum < cap:
+            margin, room = self._house_margin(age, r, now), self.civs[self.civ].get("house_room", HOUSE_ROOM)
+            if maximum - current <= margin:
+                one_is_enough = maximum + room >= cap or maximum + room - current > margin
+                alarms.append("house" if one_is_enough or (r.wood or 0) < 2 * HOUSE_WOOD else "two_houses")
 
         # In Dark Age an unknown icon is almost always the TC. Later it is typically military.
         tc_busy = r.advancing or r.tc_item not in (None, "unknown") or (

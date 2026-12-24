@@ -31,6 +31,7 @@
   "info": {
    "villager": "Et af dine town centers laver ikke bønder",
    "house": "Der er snart ikke plads til flere. Byg et hus",
+   "two_houses": "Ét hus er ikke nok, fordi du laver enheder så hurtigt. Byg to",
    "idle": "Der står bønder uden arbejde",
    "farm": "Du har for få bønder på mad og træ nok til en farm",
    "boar": "Tid til at lokke det første vildsvin hjem til dit town center",
@@ -100,6 +101,7 @@
    "farm": "Build farms",
    "pasture": "Build pastures",
    "house": "Build a house",
+   "two_houses": "Build two houses",
    "idle": "Idle villager",
    "click_up": "Age up",
    "click_castle": "Go to Castle Age",
@@ -185,6 +187,7 @@
   "info": {
    "villager": "One of your town centers is not making villagers",
    "house": "You are almost out of population space. Build a house",
+   "two_houses": "One house is not enough, because you are making units so fast. Build two",
    "idle": "You have villagers with nothing to do",
    "farm": "Too few villagers on food, and enough wood for a farm",
    "boar": "Time to lure the first boar to your town center",
@@ -254,6 +257,7 @@
    "farm": "Haz granjas",
    "pasture": "Haz pastos",
    "house": "Haz una casa",
+   "two_houses": "Haz dos casas",
    "idle": "Aldeano inactivo",
    "click_up": "Sube de edad",
    "click_castle": "Sube a Castillos",
@@ -339,6 +343,7 @@
   "info": {
    "villager": "Uno de tus centros urbanos no crea aldeanos",
    "house": "Casi no queda espacio de población. Construye una casa",
+   "two_houses": "Una casa no basta, porque creas unidades muy rápido. Construye dos",
    "idle": "Tienes aldeanos sin trabajo",
    "farm": "Pocos aldeanos en comida y madera suficiente para una granja",
    "boar": "Hora de atraer el primer jabalí a tu centro urbano",
@@ -408,6 +413,7 @@
    "farm": "造农田",
    "pasture": "造牧场",
    "house": "造房子",
+   "two_houses": "造两座房子",
    "idle": "有闲置村民",
    "click_up": "升级时代",
    "click_castle": "升城堡时代",
@@ -493,6 +499,7 @@
   "info": {
    "villager": "有一个城镇中心没有生产村民",
    "house": "人口空间快满了，建房子",
+   "two_houses": "你生产单位很快，一座房子不够，建两座",
    "idle": "有村民闲着",
    "farm": "采食物的村民太少，木头够建农田",
    "boar": "该把第一头野猪引到城镇中心了",
@@ -562,6 +569,7 @@
    "farm": "Baue Felder",
    "pasture": "Baue Weiden",
    "house": "Baue ein Haus",
+   "two_houses": "Baue zwei Häuser",
    "idle": "Untätiger Dorfbewohner",
    "click_up": "Nächstes Zeitalter",
    "click_castle": "Auf zur Ritterzeit",
@@ -647,6 +655,7 @@
   "info": {
    "villager": "Eines deiner Dorfzentren bildet keine Dorfbewohner aus",
    "house": "Der Platz für Bevölkerung wird knapp. Baue ein Haus",
+   "two_houses": "Ein Haus reicht nicht, weil du so schnell Einheiten baust. Baue zwei",
    "idle": "Einige Dorfbewohner haben nichts zu tun",
    "farm": "Zu wenige auf Nahrung und genug Holz für eine Farm",
    "boar": "Zeit, das erste Wildschwein zum Dorfzentrum zu locken",
@@ -716,6 +725,7 @@
    "farm": "Tarla kur",
    "pasture": "Otlak kur",
    "house": "Ev kur",
+   "two_houses": "İki ev kur",
    "idle": "Boşta köylü var",
    "click_up": "Çağ atla",
    "click_castle": "Kale Çağına geç",
@@ -801,6 +811,7 @@
   "info": {
    "villager": "Şehir merkezlerinden biri köylü üretmiyor",
    "house": "Nüfus yeri bitiyor. Ev kur",
+   "two_houses": "Çok hızlı birim ürettiğin için bir ev yetmez. İki ev kur",
    "idle": "Boşta duran köylülerin var",
    "farm": "Yemekte az köylü var, tarla için odun yeterli",
    "boar": "İlk yaban domuzunu şehir merkezine çekme zamanı",

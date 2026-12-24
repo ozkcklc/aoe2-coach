@@ -22,6 +22,7 @@ PHRASES = {
     "farm": "Byg farm",
     "pasture": "Byg pasture",
     "house": "Byg hus",
+    "two_houses": "Byg to huse",
     "idle": "Idle villager",
     "click_up": "Klik op",
     "click_castle": "Klik Castle",
@@ -173,6 +174,7 @@ def make(item):
 
 
 def main():
+    sys.stdout.reconfigure(errors="replace")  # not every output can show Chinese
     sounds = wanted()
     for code in {code for code, _ in sounds}:
         (HERE / "sounds" / code).mkdir(parents=True, exist_ok=True)

@@ -802,6 +802,7 @@
     "incas": {
       "label": "Inca",
       "style": "archers",
+      "house_room": 10,
       "castle_stone": {
         "castle": 553,
         "imperial": 553

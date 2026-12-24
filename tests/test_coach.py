@@ -758,6 +758,40 @@ def test_learns_three_tcs_and_warns_when_one_stops(coach):
     assert run(coach, 3, start=39, tc_working=2, wood_vills=60, **(castle | dict(food_vills=60))) == []
 
 
+def three_tcs(coach):
+    castle = dict(age="castle", food_vills=30)
+    run(coach, 10, tc_working=3, pop=(60, 80), **castle)
+    assert coach.tcs == 3
+    return castle
+
+
+def test_a_lost_tc_is_no_longer_missed(coach):
+    castle = three_tcs(coach)
+    for i in range(120):  # the TC and its 5 population room disappear together
+        assert coach.update(reading(tc_working=2, pop=(60, 75), **castle), 10.5 + i * 0.5) == []
+    assert coach.tcs == 2 and coach.extra_tcs_built == 2  # it does not start saving wood for a new one
+    assert run(coach, 3, start=71, tc_working=1, pop=(60, 75), **castle) == ["villager"]
+    assert run(coach, 5, start=75, tc_working=3, pop=(60, 80), **castle) == [] and coach.tcs == 3  # rebuilt
+
+
+def test_a_lost_house_is_not_a_lost_tc(coach):
+    castle = three_tcs(coach)
+    run(coach, 5, start=10.5, tc_working=3, pop=(60, 75), **castle)
+    assert run(coach, 3, start=16, tc_working=2, pop=(60, 75), **castle) == ["villager"] and coach.tcs == 3
+
+
+def test_a_short_misread_of_the_room_is_not_a_lost_tc(coach):
+    castle = three_tcs(coach)
+    run(coach, 0.5, start=10.5, tc_working=2, pop=(60, 75), **castle)
+    assert run(coach, 3, start=11.5, tc_working=2, pop=(60, 80), **castle) == ["villager"] and coach.tcs == 3
+
+
+def test_the_last_tc_is_never_forgotten(coach):
+    run(coach, 5, age="castle", pop=(60, 80), food_vills=30)
+    assert run(coach, 5, start=6, age="castle", pop=(60, 75), food_vills=30, tc_item=None) == ["villager"]
+    assert coach.tcs == 1
+
+
 def test_unknown_icon_counts_as_tc_only_in_dark(coach):
     assert run(coach, 10, tc_item="unknown") == []
     assert run(coach, 10, start=11, tc_item="unknown", age="feudal") == ["villager"]

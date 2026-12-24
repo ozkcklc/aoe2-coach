@@ -14,6 +14,7 @@ SMITHY = BLACKSMITH_TECHS | {"iron_casting", "blast_furnace", "chain_barding", "
 MAX_SPLIT = 60  # the largest number of villagers on one resource that has a sound
 TC_WOOD = 275  # civs can have their own prices in config.json
 FARM_WOOD = 60
+TC_ROOM = 5  # population room from one TC
 
 
 @dataclass
@@ -133,6 +134,7 @@ class Coach:
         self.tc_seen = False  # have we seen a TC working in this match?
         self.tcs = 1  # number of TCs we have seen working at the same time
         self._more_tcs = None  # (count, since when)
+        self.room = Confirmed(repeats=3)  # the highest population the buildings allow
         self.castle_click = False
         self.tcs_placed = 0
         self._wood = None
@@ -296,6 +298,7 @@ class Coach:
         working = max(int(tc_busy), (r.tc_working or 0) + int(r.advancing))
         if not r.advancing:  # a villager queued behind the age-up can look like one more TC
             self._learn_tcs(working, now)
+        self._notice_lost_tc(r.pop, working)
         self._learn_production(r.other_working or 0, now)
         self._learn_units(r.units, now)
         self._count_needed(r.wood, age)
@@ -408,6 +411,17 @@ class Coach:
             self._more_tcs = (working, now)
         elif now - self._more_tcs[1] >= 3:
             self.tcs = working
+
+    def _notice_lost_tc(self, pop, working):
+        """A lost TC takes its population room with it. A lost house does too, but then all TCs still work.
+
+        If this is wrong, _learn_tcs corrects it as soon as they all work again.
+        """
+        before = self.room.value
+        room = self.room.update(pop and pop[1])
+        if before and before - room >= TC_ROOM and working < self.tcs and self.tcs > 1:
+            self.tcs_placed = self.extra_tcs_built  # do not start saving wood for it again
+            self.tcs -= 1
 
     def see_owner(self, owner):
         """Count the owner of the selection. Players mostly select their own things."""

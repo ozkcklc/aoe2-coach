@@ -186,7 +186,7 @@ You can mark the fields by hand with `calibrate.py rois test.png`.
 
 ## Known limitations
 
-- If you lose a Town Center, the coach still thinks you have it and keeps asking for villagers.
+- A lost Town Center is noticed because your maximum population drops. This does not work while the game shows a maximum of 200, for example with Huns. If you lose a house while a Town Center is idle, the coach can mistake it for a lost Town Center until they all work again.
 - It cannot see a house that is already under construction.
 - It cannot tell allies from enemies in team games.
 - It does not see attacks coming. The warning to protect your villagers comes after you have lost some.
@@ -198,7 +198,6 @@ Not done yet, most important first:
 - [ ] **Confirm smaller screens in real matches.** If you play at 1920x1080 or 2560x1440, please open an issue and say how it works, preferably with a screenshot
 - [ ] Ultrawide screens, which have not been tested
 - [ ] **More game languages.** Age, civ and unit names can only be read in English today
-- [ ] Notice when a Town Center is lost
 - [ ] Have native speakers check the Spanish, Chinese, German and Turkish texts
 - [ ] More spoken languages, starting with French and Portuguese
 

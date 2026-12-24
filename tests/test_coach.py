@@ -1454,3 +1454,11 @@ def test_start_window_opens_and_returns_the_choice(monkeypatch, tmp_path):
     chosen = setup_window.ask(CONFIG)
     assert chosen == {"map": "arabia", "civ": "auto", "strategy": "medium", "speed": "1.7", "language": "en"}
     assert setup_window.load_last(CONFIG) == chosen
+
+
+def test_danish_has_no_turkish_words_or_voice():
+    from generate_sounds import wanted
+    danish = {name: sound for (code, name), sound in wanted().items() if code == "da"}
+    assert danish["villager"][0] == "Lav bønder"
+    assert {voice for _, voice, _ in danish.values()} == {"da-DK-JeppeNeural"}
+    assert not [text for text, *_ in danish.values() if set(text) & set("çğışöüÇĞİŞÖÜ")]

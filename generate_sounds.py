@@ -18,7 +18,7 @@ from logic import MAX_SPLIT
 HERE = Path(__file__).parent
 TRIM = "silenceremove=start_periods=1:start_threshold=-45dB"
 PHRASES = {
-    "villager": "Köylü",
+    "villager": "Lav bønder",
     "farm": "Byg farm",
     "pasture": "Byg pasture",
     "house": "Byg hus",
@@ -98,8 +98,6 @@ SLOW = "-20%"  # speaking rate of the plan
 # "9 on food" etc.: every number up to 20, then multiples of five (as in logic.py)
 SPLIT = {"food": "{n} på mad", "wood": "{n} på træ", "gold": "{n} på guld"}
 COUNTS = (*range(1, 21), *range(25, MAX_SPLIT + 1, 5))
-# Words with their own voice and rate
-SPECIAL = {"villager": ("tr-TR-AhmetNeural", "-35%")}
 
 
 def speak(text, voice, rate, path, attempts=6):
@@ -146,7 +144,7 @@ def wanted():
     names = {f"profile_{k}": p["label"] for k, p in config["profiles"].items()}
     names |= {k: u["text"] for k, u in config["upgrades"].items()}
     names |= {f"civ_{k}": v["label"] for k, v in config["civs"].items() if "label" in v}
-    sounds = {("da", n): (t, *SPECIAL.get(n, (languages["da"]["voice"], "+0%"))) for n, t in (danish | names).items()}
+    sounds = {("da", n): (t, languages["da"]["voice"], "+0%") for n, t in (danish | names).items()}
     for code, language in languages.items():
         if code != "da":
             texts = language["phrases"] | split_texts(language["split"]) | (names if code == "en" else {})

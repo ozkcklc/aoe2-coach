@@ -1,3 +1,5 @@
+<img src="assets/coach.png" alt="" width="96" align="right">
+
 # AoE2 Coach
 
 A voice coach for **Age of Empires II: Definitive Edition**. It runs next to the game, reads the numbers and icons on your screen, and tells you out loud what to do next: *"Build a house"*, *"Villager"*, *"Idle villager"*, *"Go to Castle Age"*.

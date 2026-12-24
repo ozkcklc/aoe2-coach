@@ -1428,3 +1428,29 @@ def test_the_sound_list_explains_the_alarms_in_every_language():
     for language in setup_window.LANGUAGES:
         rows = setup_window.explained(language)
         assert len(rows) == len(keys[0]) and all(said and meaning for _, said, meaning in rows)
+
+
+def test_start_window_has_the_coach_icon():
+    """The window cannot open without these files, so they must be in the project."""
+    import setup_window
+    from PIL import Image
+    with Image.open(setup_window.ASSETS / "coach.ico") as icon:
+        assert {(16, 16), (32, 32), (48, 48), (256, 256)} <= icon.info["sizes"]
+    with Image.open(setup_window.ASSETS / "coach.png") as medal:
+        assert medal.mode == "RGBA" and medal.getpixel((0, 0))[3] == 0  # see-through corners
+
+
+def test_start_window_opens_and_returns_the_choice(monkeypatch, tmp_path):
+    import tkinter as tk
+    import setup_window
+    monkeypatch.setattr(setup_window, "SAVED", tmp_path / "x.json")
+
+    def press_enter(root, _n=0):
+        root.update()
+        assert root.winfo_height() <= 744  # it must still fit on a small or scaled screen
+        root.event_generate("<Return>")
+    monkeypatch.setattr(tk.Misc, "mainloop", press_enter)
+    monkeypatch.setattr(tk.Tk, "mainloop", press_enter, raising=False)
+    chosen = setup_window.ask(CONFIG)
+    assert chosen == {"map": "arabia", "civ": "auto", "strategy": "medium", "speed": "1.7", "language": "en"}
+    assert setup_window.load_last(CONFIG) == chosen

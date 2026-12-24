@@ -1,9 +1,12 @@
 """The start window: choose map, civ, strategy, speed and language while waiting in the lobby."""
+import ctypes
 import json
 import tkinter as tk
 import winsound
 from pathlib import Path
 from tkinter import ttk
+
+from PIL import Image, ImageTk
 
 from audio import sound_file
 
@@ -14,6 +17,9 @@ AUTO = "auto"
 SPEEDS = ("1.7", "1.5")  # Normal/ranked and Casual
 ROWS = 15  # the many civs are split into columns
 FONT = ("Segoe UI", 12)
+TITLE = ("Georgia", 24, "bold")
+ASSETS = HERE / "assets"
+NIGHT, PANEL, LINE, CREAM, GOLD, RED = "#131c30", "#1c2843", "#3b4a6b", "#fbf1da", "#ffc94d", "#a5332c"
 KEYS = ("F6", "F7", "F8", "F9", "F12")  # as in main.py; the texts are in languages.json
 
 
@@ -75,7 +81,7 @@ def show_info(root, language):
     text = tk.Text(window, font=FONT, width=78, height=24, wrap="word", padx=14, pady=10, yscrollcommand=bar.set)
     text.pack(side="left", fill="both", expand=True)
     bar.config(command=text.yview)
-    text.tag_config("said", font=(*FONT, "bold"))
+    text.tag_config("said", font=(*FONT, "bold"), foreground=GOLD)
     text.tag_config("meaning", lmargin1=52, lmargin2=52, spacing3=8)
     for name, said, meaning in explained(language):
         path = str(sound_file(name, language))
@@ -88,10 +94,37 @@ def show_info(root, language):
     return window
 
 
+def dress(root):
+    """The coach's colors and icon for every widget created after this."""
+    # without its own id, Windows shows Python's icon in the taskbar
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("aoe2.coach")
+    root.iconbitmap(default=str(ASSETS / "coach.ico"))
+    root.config(bg=NIGHT)
+    for option, value in {
+        "*background": PANEL, "*foreground": CREAM, "*activeBackground": LINE, "*activeForeground": CREAM,
+        "*Toplevel.background": NIGHT, "*Labelframe.foreground": GOLD, "*Labelframe.relief": "flat",
+        "*Radiobutton.indicatorOn": False, "*Radiobutton.selectColor": RED,
+        "*Radiobutton.relief": "flat", "*Radiobutton.offRelief": "flat", "*Radiobutton.borderWidth": 1,
+        "*Radiobutton.padX": 8, "*Radiobutton.anchor": "w", "*Button.background": LINE, "*Button.relief": "flat",
+        "*Button.activeBackground": RED, "*TCombobox*Listbox.selectBackground": RED,
+        "*TCombobox*Listbox.selectForeground": CREAM,
+    }.items():
+        root.option_add(option, value)
+    style = ttk.Style(root)
+    style.theme_use("clam")  # the Windows theme ignores colors
+    style.configure("TCombobox", background=LINE, foreground=CREAM, arrowcolor=GOLD, bordercolor=LINE,
+                    lightcolor=PANEL, darkcolor=PANEL, padding=4)
+    for name, color in (("fieldbackground", NIGHT), ("selectbackground", NIGHT), ("selectforeground", CREAM)):
+        style.map("TCombobox", **{name: [("readonly", color)]})
+
+
 def ask(config):
     """Show the window. Return the choice, or None if it is closed with the X."""
     root = tk.Tk()
-    root.title("AoE2 coach")
+    root.title("AoE2 Coach")
+    dress(root)
+    with Image.open(ASSETS / "coach.png") as image:
+        medal = ImageTk.PhotoImage(image.resize((84, 84), Image.LANCZOS), master=root)
     root.attributes("-topmost", True)
     root.resizable(False, False)
     choice = {field: tk.StringVar(root, value) for field, value in load_last(config).items()}
@@ -100,7 +133,7 @@ def ask(config):
     def radios(frame, field, values):
         for i, (key, text) in enumerate(values):
             tk.Radiobutton(frame, text=text, value=key, variable=choice[field],
-                           font=FONT).grid(row=i % ROWS, column=i // ROWS, sticky="w")
+                           font=FONT).grid(row=i % ROWS, column=i // ROWS, sticky="ew")
 
     def draw():
         """Redraw everything when the language changes. The choices are kept."""
@@ -108,14 +141,24 @@ def ask(config):
             child.destroy()
         language = choice["language"].get()
         ui, values = LANGUAGES[language]["ui"], options(config, language)
+        header = tk.Frame(root, bg=NIGHT)
+        header.grid(row=0, column=0, columnspan=3, sticky="ew", padx=10, pady=(8, 0))
+        tk.Label(header, image=medal, bg=NIGHT).pack(side="left")
+        tk.Label(header, text="AoE2 Coach", font=TITLE, fg=GOLD, bg=NIGHT).pack(side="left", padx=12)
+        speech = tk.LabelFrame(header, text=ui["language"], font=(*FONT, "bold"), padx=8, pady=2)
+        speech.pack(side="right")
+        for key, text in values["language"]:
+            tk.Radiobutton(speech, text=text, value=key, variable=choice["language"], font=FONT,
+                           command=draw).pack(side="left")
         frames = {}
         for column, field in enumerate(("map", "civ", "strategy")):
             frames[field] = tk.LabelFrame(root, text=ui[field], font=(*FONT, "bold"), padx=12, pady=8)
-            frames[field].grid(row=0, column=column, padx=10, pady=10, sticky="n")
+            frames[field].grid(row=1, column=column, padx=10, pady=10, sticky="new")
 
         names = dict(values["map"])
         top = tk.LabelFrame(frames["map"], text=ui["top"], font=FONT, bd=0)
-        top.pack(anchor="w")
+        top.pack(fill="x")
+        top.columnconfigure(0, weight=1)
         radios(top, "map", [(k, names[k]) for k in config["top_maps"]])
         # "Other map" comes last in the list, the rest alphabetically
         keys = sorted(names, key=lambda k: (k == "other", names[k].lower()))
@@ -132,22 +175,18 @@ def ask(config):
         radios(frames["civ"], "civ", values["civ"])
         radios(frames["strategy"], "strategy", values["strategy"])
         keys_help = tk.LabelFrame(root, text=ui["keys"], font=(*FONT, "bold"), padx=12, pady=8)
-        keys_help.grid(row=0, column=2, padx=10, pady=10, sticky="se")
+        keys_help.grid(row=1, column=2, padx=10, pady=10, sticky="se")
         for row, key in enumerate(KEYS):
             tk.Label(keys_help, text=key, font=(*FONT, "bold")).grid(row=row, column=0, sticky="nw", padx=(0, 10))
             tk.Label(keys_help, text=ui[key], font=FONT, justify="left", wraplength=260).grid(row=row, column=1, sticky="w")
-        speech = tk.LabelFrame(root, text=ui["language"], font=(*FONT, "bold"), padx=12, pady=4)
-        speech.grid(row=1, column=0, columnspan=3, padx=10)
-        for key, text in values["language"]:
-            tk.Radiobutton(speech, text=text, value=key, variable=choice["language"], font=FONT,
-                           command=draw).pack(side="left")
-        speed = tk.LabelFrame(root, text=ui["speed"], font=(*FONT, "bold"), padx=12, pady=4)
-        speed.grid(row=2, column=0, padx=10, pady=10, sticky="w")
-        radios(speed, "speed", values["speed"])
+        speed = tk.LabelFrame(root, text=ui["speed"], font=(*FONT, "bold"), padx=8, pady=2)
+        speed.grid(row=2, column=0, columnspan=2, padx=10, pady=(0, 10), sticky="w")
+        for key, text in values["speed"]:
+            tk.Radiobutton(speed, text=text, value=key, variable=choice["speed"], font=FONT).pack(side="left")
         tk.Button(root, text=ui["info"], command=lambda: show_info(root, choice["language"].get()),
-                  font=FONT, padx=10).grid(row=2, column=2, padx=10, sticky="e")
-        tk.Button(root, text=ui["start"], command=start, font=("Segoe UI", 13, "bold"),
-                  padx=20, pady=6).grid(row=2, column=0, columnspan=3, pady=12)
+                  font=FONT, padx=10).grid(row=2, column=2, padx=10, pady=(0, 10), sticky="e")
+        tk.Button(root, text=ui["start"], command=start, font=("Georgia", 15, "bold"),
+                  bg=RED, activebackground=GOLD, activeforeground=NIGHT, padx=24, pady=4).grid(row=2, column=0, columnspan=3, pady=(0, 10))
 
     def start(_event=None):
         result.update({field: var.get() for field, var in choice.items()})

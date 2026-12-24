@@ -12,15 +12,19 @@
     "villager_slack": 2,
     "game_speed": 1.7,
     "house_margin": {
-      "dark": 2,
-      "feudal": 4,
-      "castle": 8,
-      "imperial": 15
+      "dark": 3,
+      "feudal": 5,
+      "castle": 10,
+      "imperial": 18
+    },
+    "house_production": {
+      "per_building": 3,
+      "max": 20
     },
     "voice": "da-DK-JeppeNeural",
     "start_profile": "arabia_scouts",
     "cooldowns": {
-      "house": 10,
+      "house": 15,
       "villager": 5,
       "click_up": 15,
       "idle": 8,

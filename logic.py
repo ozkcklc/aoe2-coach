@@ -134,6 +134,7 @@ class Coach:
         self.tc_seen = False  # have we seen a TC working in this match?
         self.tcs = 1  # number of TCs we have seen working at the same time
         self._more_tcs = None  # (count, since when)
+        self._producing = []  # (time, number of buildings making something)
         self.room = Confirmed(repeats=3)  # the highest population the buildings allow
         self.castle_click = False
         self.tcs_placed = 0
@@ -290,7 +291,7 @@ class Coach:
         alarms = []
 
         needs_houses = not no_tc_yet and not self.civs[self.civ].get("no_houses")
-        if needs_houses and maximum < cap and maximum - current <= self.settings["house_margin"][age]:
+        if needs_houses and maximum < cap and maximum - current <= self._house_margin(age, r, now):
             alarms.append("house")
 
         # In Dark Age an unknown icon is almost always the TC. Later it is typically military.
@@ -412,6 +413,18 @@ class Coach:
             self._more_tcs = (working, now)
         elif now - self._more_tcs[1] >= 3:
             self.tcs = working
+
+    def _house_margin(self, age, r, now):
+        """Free room at which a house is needed: more when several buildings make units, docks included.
+
+        Uses the last 30 seconds, because the number drops for a moment between two units.
+        """
+        rules = self.settings["house_production"]
+        self._producing = [(t, n) for t, n in self._producing if now - t <= 30]
+        self._producing.append((now, (r.tc_working or 0) + (r.other_working or 0)))
+        counts = sorted(n for _, n in self._producing)
+        usual = counts[int(len(counts) * 0.8)]
+        return max(self.settings["house_margin"][age], min(rules["max"], usual * rules["per_building"]))
 
     def _notice_lost_tc(self, pop, working):
         """A lost TC takes its population room with it. A lost house does too, but then all TCs still work.

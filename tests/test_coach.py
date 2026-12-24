@@ -46,13 +46,26 @@ def test_all_good_is_silent(coach):
 
 
 @pytest.mark.parametrize("age,pop,expected", [
-    ("dark", (13, 15), True), ("dark", (12, 15), False),
-    ("feudal", (31, 35), True), ("feudal", (30, 35), False),
-    ("castle", (72, 80), True), ("castle", (71, 80), False),
-    ("castle", (199, 200), False), ("imperial", (134, 135), True), ("imperial", (119, 135), False), ("imperial", (190, 200), False),
+    ("dark", (12, 15), True), ("dark", (11, 15), False),
+    ("feudal", (30, 35), True), ("feudal", (29, 35), False),
+    ("castle", (70, 80), True), ("castle", (69, 80), False),
+    ("castle", (199, 200), False), ("imperial", (134, 135), True), ("imperial", (116, 135), False), ("imperial", (190, 200), False),
 ])
 def test_house_margin_follows_age(coach, age, pop, expected):
     assert ("house" in run(coach, 2, age=age, pop=pop, food_vills=45)) is expected
+
+
+@pytest.mark.parametrize("docks,free,expected", [(0, 4, False), (1, 6, True), (1, 7, False), (2, 9, True), (2, 10, False), (9, 20, True), (9, 21, False)])
+def test_house_comes_earlier_when_more_buildings_work(coach, docks, free, expected):
+    """E.g. Nomad: a Town Center and docks making fishing ships."""
+    assert ("house" in run(coach, 5, pop=(20, 20 + free), tc_working=1, other_working=docks)) is expected
+
+
+def test_house_margin_does_not_flicker_between_two_units(coach):
+    base = dict(pop=(20, 26), tc_working=1)
+    run(coach, 20, other_working=1, **base)
+    assert "house" in run(coach, 2, start=20.5, other_working=0, **base)  # the next ship is about to start
+    assert "house" not in run(coach, 40, start=23, other_working=0, **base)  # the dock has stopped
 
 
 @pytest.mark.parametrize("civ,expected", [("huns", False), ("britons", True)])

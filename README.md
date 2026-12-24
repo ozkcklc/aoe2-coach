@@ -159,7 +159,8 @@ Everything can be adjusted in `config.json`. Some useful places:
 | Setting | Meaning |
 | --- | --- |
 | `settings.cooldowns` | Minimum number of seconds between repeats of each message |
-| `settings.house_margin` | Free population space at which you are told to build a house, per age |
+| `settings.house_margin` | The least free population space at which you are told to build a house, per age |
+| `settings.house_production` | Extra warning time: free space per building that is making units (docks included), and the highest margin this can give |
 | `settings.max_villagers` | Target number of villagers |
 | `settings.monitor` | Which monitor to read |
 | `profiles` | Population targets and villager splits per type of map |

@@ -11,6 +11,10 @@ A voice coach for **Age of Empires II: Definitive Edition**. It runs next to the
 
 ![The start window](docs/start-window.png)
 
+**Watch the 30-second video** (with sound; the narrator is a computer voice):
+
+<a href="https://github.com/ozkcklc/aoe2-coach/blob/main/docs/video.mp4"><img src="docs/video-cover.jpg" alt="Play the video: Your Town Center is idle" width="240"></a>
+
 ## Fair play
 
 Use the coach against the AI, in practice games, or with opponents who know about it and agree.
@@ -240,6 +244,11 @@ Bug reports and pull requests are welcome. Reports from other screen sizes, and 
 
 The code is released under the [MIT License](LICENSE).
 
-The license covers this project's own code and text only. It does not cover Age of Empires II, its images or its names. No image or sound files from the game are included. The icons you create are for your own use, so please do not redistribute them.
+The license covers this project's own code and text only. It does not cover Age of Empires II, its images or its names. Apart from the promotional video and its cover picture, no images from the game are included, and there are no sound files from the game. The icons you create are for your own use, so please do not redistribute them.
+
+**The video** (`docs/video.mp4` and `docs/video-cover.jpg`) is not covered by the MIT License:
+
+- Age of Empires II: Definitive Edition © Microsoft Corporation. "Your Town Center is idle" was created under Microsoft's ["Game Content Usage Rules"](https://www.xbox.com/en-US/developers/rules) using assets from Age of Empires II: Definitive Edition, and it is not endorsed by or affiliated with Microsoft.
+- Music: "Village Consort" Kevin MacLeod ([incompetech.com](https://incompetech.com)). Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
 
 Age of Empires II: Definitive Edition © Microsoft Corporation. This is an unofficial fan project. It is not endorsed by or affiliated with Microsoft.

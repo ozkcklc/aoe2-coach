@@ -13,7 +13,7 @@ A voice coach for **Age of Empires II: Definitive Edition**. It runs next to the
 
 **Watch the 30-second video** (with sound; the narrator is a computer voice):
 
-<a href="https://github.com/ozkcklc/aoe2-coach/blob/main/docs/video.mp4"><img src="docs/video-cover.jpg" alt="Play the video: Your Town Center is idle" width="240"></a>
+<a href="https://cdn.jsdelivr.net/gh/ozkcklc/aoe2-coach@main/docs/video.mp4"><img src="docs/video-cover.jpg" alt="Play the video: Your Town Center is idle" width="240"></a>
 
 ## Fair play
 
